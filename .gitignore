@@ -12,3 +12,6 @@ vendor/
 
 # Generated working exports
 *.generated.*
+
+# Internship material awaiting review
+/Stage Zuyd/_review/
