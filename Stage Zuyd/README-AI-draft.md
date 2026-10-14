@@ -10,9 +10,10 @@ source-confidence: unverified
 AI-concept voor een latere toelichting in Kevins eigen woorden. Deze selectie is nog
 niet vrijgegeven voor publicatie. De meeste gekozen voorbeelden zijn aanwezig; de
 volgende stap is vooral de begeleidende uitleg schrijven. De handleidingen en
-werkwijzedocumenten zijn op 2026-10-14 ongewijzigd gekopieerd; hun oorspronkelijke
-status blijft gelden. De VR-uitleenplanner is een afzonderlijke portfolioadaptatie met
-fictieve gegevens. Toestemming voor institutioneel
+DEV_SOP zijn op 2026-10-14 ongewijzigd gekopieerd; hun oorspronkelijke
+status blijft gelden. De schrijfinstructies zijn daarna aangepast voor zelfstandig
+gebruik in de portfolio. De VR-uitleenplanner is een afzonderlijke portfolioadaptatie
+met fictieve gegevens. Toestemming voor institutioneel
 materiaal, beeldgebruik en huisstijl moet nog worden vastgesteld.
 
 Volgens Kevin leerde hij de voor hem onbekende apparaten kennen met fabrikantbronnen
@@ -48,16 +49,19 @@ door Kevin geschreven of gecontroleerd werk.
 - **PLEO:** [oorspronkelijk concept](handleidingen/pleo/pleo-handleiding.md).
   **Ongeverifieerd AI-concept, geen gebruiksklare handleiding.** De projectnotities
   vermelden een AI-concept zonder inhoudelijke controle per apparaat door Kevin.
-  Of Kevin de tekst letterlijk onaangeraakt heeft gelaten, moet nog worden bevestigd.
+  Een interne handoff dateert de Codex-batch met PLEO op 2026-06-12; de exacte
+  modelnaam ontbreekt. Handleiding en projectnotities zijn ongewijzigd sinds hun
+  eerste Git-versie. Bewerking vóór die eerste versie is daarmee niet uitgesloten.
 
 ## Werkwijze
 
 [DEV_SOP.md](werkwijze/DEV_SOP.md) beschrijft algemene samenwerkingsprincipes voor
-mensen, AI en de projecteigenaar. De schrijfinstructies met vier referentiebestanden
-staan in `_review/schrijf-zorgtechnologie-handleidingen/`. Ze ondersteunen een latere
-toelichting op het omzetten van ervaring en voorkeuren in herbruikbare AI-instructies.
-Interne paden en benoemde reviewverantwoordelijkheden vragen nog om aanpassing.
-Deze kopieën zijn portfolioartefacten, geen nieuwe werkinstructies voor deze repository.
+mensen, AI en de projecteigenaar. De [uitleg over de schrijfinstructies](werkwijze/handleidingen-werkwijze.md)
+verbindt de werkwijze met de handleidingen en geeft de herkomst en beperkingen aan.
+De [skill met vier referentiebestanden](werkwijze/schrijf-zorgtechnologie-handleidingen/SKILL.md)
+staat nu buiten `_review/`. Interne afhankelijkheden zijn aangepast; de oorspronkelijke
+stageskill blijft ongewijzigd. Deze portfolioartefacten zijn geen nieuwe
+werkinstructies voor de rest van deze repository.
 
 ## Nog te schrijven in eigen woorden
 
@@ -77,8 +81,10 @@ open vragen als zodanig. Deze index kan daarna worden ingekort tot een leeswijze
 
 ## Bestanden en herkomst
 
-Bron van de 21 ongewijzigde kopieën: repository `Internship-TS`. Hun bestandsnamen en
-inhoud zijn behouden. Onderstaande bronmappen verklaren de herkomst van die kopieën:
+Bij de eerste selectie zijn 21 bestanden ongewijzigd gekopieerd uit `Internship-TS`.
+Daarvan zijn de vijf skillbestanden vervolgens naar `werkwijze/` overgebracht; vier
+zijn aangepast en de inclusieve-taalreferentie bleef inhoudelijk gelijk. Onderstaande
+bronmappen verklaren de herkomst:
 
 | Bestemming in deze selectie | Bronpad in Internship-TS |
 |---|---|
@@ -86,7 +92,7 @@ inhoud zijn behouden. Onderstaande bronmappen verklaren de herkomst van die kopi
 | `handleidingen/open-brush/` en `_review/open-brush/` | `gebruikershandleidingen/vr-handleidingen/tilt-brush-open-brush/` |
 | `handleidingen/pleo/` en `_review/pleo/` | `gebruikershandleidingen/pleo/` |
 | `werkwijze/DEV_SOP.md` | `DEV_SOP.md` |
-| `_review/schrijf-zorgtechnologie-handleidingen/` | `gebruikershandleidingen/schrijf-zorgtechnologie-handleidingen/` |
+| `werkwijze/schrijf-zorgtechnologie-handleidingen/` (adaptatie) | `gebruikershandleidingen/schrijf-zorgtechnologie-handleidingen/` |
 
 Daarnaast bevat `vr-uitleenplanner/` vier bestanden van de portfolioadaptatie. De
 [eigen README](vr-uitleenplanner/README.md) beschrijft de herkomst, wijzigingen en
@@ -112,6 +118,14 @@ handleidingen/
     pleo-handleiding.md
 werkwijze/
   DEV_SOP.md
+  handleidingen-werkwijze.md
+  schrijf-zorgtechnologie-handleidingen/
+    SKILL.md
+    references/
+      schrijfstijl.md
+      inclusieve-clienttaal.md
+      qr-infokaarten.md
+      tooling.md
 _review/
   blazepods/
     Blazepod_handleiding.pdf
@@ -124,13 +138,6 @@ _review/
     tilt-brush-open-brush-handleiding-v1.docx
   pleo/
     project-notities.md
-  schrijf-zorgtechnologie-handleidingen/
-    SKILL.md
-    references/
-      schrijfstijl.md
-      inclusieve-clienttaal.md
-      qr-infokaarten.md
-      tooling.md
 ```
 
 ## Controle en resterende voorbereiding
@@ -141,13 +148,13 @@ screenshots. De drie PDF's, samen vijf pagina's, en de drie losse afbeeldingen z
 visueel bekeken. Daarbij zijn geen zichtbare persoonsgegevens of interne accountgegevens
 aangetroffen. Dit is geen volledige controle van metadata of verborgen inhoud.
 
-`_review/` bevat 13 bestanden en wordt uitsluitend onder `Stage Zuyd/` door de
+`_review/` bevat na het overbrengen van de skill nog 8 bestanden en wordt uitsluitend onder `Stage Zuyd/` door de
 portfolio-`.gitignore` uitgesloten. Deze lokale werkmap komt niet mee in een gewone
 Git-checkout en is niet bedoeld voor publicatie. Negeerregels verwijderen geen bestanden
 uit een handmatig gekopieerde map of ZIP.
 
 Naast het schrijfwerk blijft nodig: de BlazePods-versies en feedbackverwerking vergelijken,
-PLEO's bewerkingsgeschiedenis bevestigen en toestemming, bronvermelding,
+toestemming, bronvermelding,
 metadata en eventuele verborgen inhoud controleren vóór delen. Ook de galerijbeelden in
 de Open Brush-screenshot vragen aandacht bij de beoordeling van beeldrechten.
 
