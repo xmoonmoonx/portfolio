@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pokédex</title>
+
+    <link rel="stylesheet" href="css/base.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- SIDEBAR (scrollable) -->
+      <aside id="sidebar">
+        <div id="sidebar-list"></div>
+        <div id="sidebar-sentinel"></div>
+      </aside>
+
+      <!-- DETAILS (scrollable) -->
+      <main id="details">
+        <div id="details-top">
+          <button id="open-sidebar" type="button" data-i18n="nav.pokemon">
+            Pokémon
+          </button>
+
+          <!-- language selector (JS-owned) -->
+          <select id="language-select"></select>
+
+          <button id="open-team" type="button" data-i18n="team.manage">
+            Team
+          </button>
+        </div>
+
+        <!-- Main details area -->
+        <div id="details-main">
+          <div id="details-content">
+            <section id="details-hero">
+              <div id="details-hero-main"></div>
+              <div id="evolution-content"></div>
+            </section>
+            <section id="details-body"></section>
+          </div>
+        </div>
+
+        <div id="details-error" hidden>
+          <p data-i18n="details.error">Something went wrong.</p>
+          <button id="details-retry" type="button" data-i18n="details.retry">
+            Retry
+          </button>
+        </div>
+      </main>
+
+      <!-- TEAM STRIP (desktop) -->
+      <section id="team-strip">
+        <div id="team-list"></div>
+        <div id="team-totals"></div>
+        <button id="open-team-sheet" type="button" data-i18n="team.manageLong">
+          Manage team
+        </button>
+      </section>
+
+      <!-- TEAM SHEET (mobile) -->
+      <section id="team-sheet" hidden>
+        <button id="close-team-sheet" type="button" data-i18n="ui.close">
+          Close
+        </button>
+        <div id="team-sheet-list"></div>
+        <div id="team-sheet-totals"></div>
+      </section>
+
+      <div id="backdrop" hidden></div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

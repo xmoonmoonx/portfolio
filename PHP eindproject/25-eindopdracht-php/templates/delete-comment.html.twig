@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <h2>{{ t('comment.delete_title') }}</h2>
+
+    <article>
+        <header>
+            <strong>{{ authorName }}</strong>
+            · <small>{{ comment.createdAt | date('d-m-Y H:i') }}</small>
+        </header>
+        <p>{{ comment.content }}</p>
+    </article>
+
+    <form method="post">
+        <label>
+            {{ t('comment.reason_label') }}
+            <input type="text" name="reason" placeholder="{{ t('comment.reason_label') }}" required>
+        </label>
+
+        <button type="submit">{{ t('comment.confirm_delete') }}</button>
+        <a href="{{ basePath }}/{{ postSlug }}" role="button" class="secondary">← {{ t('nav.home') }}</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <h2>{% if post %}{{ t('post.edit_title') }}{% else %}{{ t('post.create') }}{% endif %}</h2>
+
+    {% if errors is defined and errors is not empty %}
+        {% for error in errors %}
+            <p><mark>{{ error }}</mark></p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        <label>
+            {{ t('post.title_label') }}
+            <input type="text" name="title" value="{{ title ?? (post ? post.title : '') }}" required>
+        </label>
+
+        <label>
+            {{ t('post.content_label') }}
+            <textarea id="wysiwyg-post" name="content" rows="12">{{ content ?? (post ? post.content : '') }}</textarea>
+        </label>
+
+        <label>
+            {{ t('post.status_label') }}
+            <select name="status">
+                <option value="DRAFT" {% if (status ?? (post ? post.status.value : 'DRAFT')) == 'DRAFT' %}selected{% endif %}>
+                    {{ t('post.status_draft') }}
+                </option>
+                <option value="PUBLISHED" {% if (status ?? (post ? post.status.value : '')) == 'PUBLISHED' %}selected{% endif %}>
+                    {{ t('post.status_published') }}
+                </option>
+            </select>
+        </label>
+
+        <button type="submit">{{ t('post.save') }}</button>
+    </form>
+
+    <script src="{{ basePath }}/js/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: '#wysiwyg-post',
+            license_key: 'gpl',
+            plugins: 'lists link image table code',
+            toolbar: 'undo redo | blocks | bold italic underline strikethrough | bullist numlist | link image table | code',
+            menubar: false,
+            branding: false,
+            promotion: false,
+            height: 400,
+            skin: 'oxide-dark',
+            content_css: 'dark',
+        });
+    </script>
+{% endblock %}

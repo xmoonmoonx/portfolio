@@ -1,0 +1,572 @@
+/* =========================
+   Hard reset / safety
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Always have a fallback for your type theme variable */
+:root {
+  --primary-type: #666;
+}
+
+/* Make sure hidden ALWAYS wins (prevents "stuck open sheet" bugs) */
+[hidden] {
+  display: none !important;
+}
+
+/* =========================
+   Desktop grid layout
+========================= */
+#app {
+  height: 100vh;
+  display: grid;
+
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: 1fr auto;
+
+  grid-template-areas:
+    "sidebar details"
+    "sidebar team";
+
+  overflow: hidden;
+}
+
+/* Allow scrolling and shrinking inside grid */
+#sidebar,
+#details {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* =========================
+   Sidebar
+========================= */
+#sidebar {
+  grid-area: sidebar;
+  overflow: auto;
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  background: white;
+}
+
+#sidebar-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 8px;
+}
+
+#sidebar-list > div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#sidebar-list > div:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+#sidebar-list img {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+#sidebar-list > div > div {
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#sidebar-list > div.is-selected {
+  outline: 2px solid var(--primary-type, #333);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+#sidebar-list > div.is-selected > div {
+  font-weight: 600;
+}
+
+/* =========================
+   Details
+========================= */
+#details {
+  grid-area: details;
+  overflow: auto;
+  padding: 12px;
+  background: white;
+}
+
+#details-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 0;
+
+  background: transparent; /* your preference */
+}
+
+/* Buttons in the top bar */
+#details-top button {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: white;
+  cursor: pointer;
+}
+
+#details-top button:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+#details-main {
+  display: block;
+}
+
+/* Keep hero/body from stretching weirdly */
+#details-hero,
+#details-body {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* HERO: hidden by default until details.js adds .is-visible */
+#details-hero {
+  display: none;
+  padding: 16px;
+  border-radius: 12px;
+
+  grid-template-columns: 1fr 320px;
+  gap: 12px;
+  align-items: start;
+
+  background: rgba(0, 0, 0, 0.04); /* fallback */
+}
+
+#details-hero.is-visible {
+  display: grid;
+}
+
+#details-hero-main {
+  min-width: 0;
+}
+
+/* Evolution area inside the hero card */
+#evolution-content {
+  min-width: 0;
+  max-height: 420px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 10px;
+
+  background: rgba(0, 0, 0, 0.04); /* fallback */
+}
+
+/* Wrap long evolution names safely */
+#evolution-content * {
+  min-width: 0;
+}
+#evolution-content {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Details body: hidden by default until details.js adds .is-visible */
+#details-body {
+  display: none;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.03); /* fallback */
+}
+
+#details-body.is-visible {
+  display: block;
+}
+
+/* Restore type-tinted backgrounds when supported */
+@supports (background: color-mix(in srgb, black 10%, white)) {
+  #details-hero {
+    background: color-mix(in srgb, var(--primary-type) 50%, white);
+  }
+
+  #details-body {
+    background: color-mix(in srgb, var(--primary-type) 10%, white);
+  }
+
+  #evolution-content {
+    background: color-mix(in srgb, var(--primary-type) 10%, white);
+  }
+}
+
+/* BODY: left(text) + right(stats) */
+.details-body-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 16px;
+}
+
+.details-body-right {
+  justify-self: start;
+}
+
+.details-body-right canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* Types */
+.type-badges {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.type-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* Add-to-team button */
+#add-to-team {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: white;
+  cursor: pointer;
+}
+
+#add-to-team:active {
+  transform: translateY(1px);
+}
+
+.evo-row.is-clickable {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+.evo-row.is-clickable:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+/* Canvases should not force overflow */
+#stats-canvas,
+#team-stats-canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================
+   Team strip (desktop)
+========================= */
+#team-strip {
+  grid-area: team;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 8px 12px;
+  background: white;
+
+  /* allow internal scrolling without clipping */
+  min-width: 0;
+}
+
+#team-list {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 4px 0;
+  min-width: 0;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Each team member */
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+
+  background: rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+}
+
+.team-member button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.team-member button:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.team-name {
+  cursor: text;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.team-name:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.team-name-input {
+  width: 110px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  font: inherit;
+}
+
+/* Totals area */
+#team-totals {
+  min-width: 0;
+}
+
+.team-totals-wrap {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap; /* lets types go under canvas */
+}
+
+.team-totals-wrap canvas {
+  max-width: 100%;
+}
+
+/* Types badges (wrap underneath if needed) */
+.team-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+  max-width: 100%;
+}
+
+.team-types .type-badge {
+  padding: 6px 12px;
+}
+
+/* Mobile-only topbar buttons (hidden on desktop) */
+#open-sidebar,
+#open-team {
+  display: none;
+}
+
+/* Only show this button on mobile */
+#open-team-sheet {
+  display: none;
+}
+
+/* =========================
+   Team sheet (mobile overlay)
+========================= */
+#team-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: white;
+  padding: 12px;
+  overflow: auto;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+}
+
+#close-team-sheet {
+  justify-self: start;
+}
+
+#team-sheet-list {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+#team-sheet-list .team-member {
+  justify-content: space-between;
+  white-space: normal;
+}
+
+#team-sheet-totals .team-totals-wrap {
+  flex-direction: column;
+  gap: 12px;
+}
+
+#team-sheet-totals canvas {
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+}
+
+/* =========================
+   Backdrop
+========================= */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+}
+
+#backdrop[hidden] {
+  pointer-events: none;
+}
+
+/* =========================
+   Responsive squeeze (desktop -> tablet)
+   Keep things readable before mobile kicks in
+========================= */
+@media (max-width: 1380px) {
+  #app {
+    grid-template-columns: 280px 1fr;
+  }
+
+  #details-hero {
+    grid-template-columns: 1fr 260px;
+  }
+
+  #evolution-content {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .details-body-row {
+    grid-template-columns: 1fr;
+  }
+
+  .details-body-right {
+    justify-self: stretch;
+  }
+
+  #stats-canvas {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 1040px) {
+  #details-hero {
+    grid-template-columns: 1fr;
+  }
+
+  #evolution-content {
+    max-height: none;
+  }
+}
+
+/* =========================
+   Mobile layout
+========================= */
+@media (max-width: 900px) {
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: "details";
+  }
+
+  /* show mobile buttons */
+  #open-sidebar,
+  #open-team {
+    display: inline-block;
+  }
+
+  #details-top {
+    justify-content: space-between;
+  }
+
+  /* Sidebar drawer */
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: min(360px, 86vw);
+    z-index: 50;
+
+    transform: translateX(-105%);
+    transition: transform 160ms ease-out;
+  }
+
+  body.is-sidebar-open #sidebar {
+    transform: translateX(0);
+  }
+
+  /* Hide strip on mobile */
+  #team-strip {
+    display: none;
+  }
+
+  /* Show "Manage team" in details on mobile */
+  #open-team-sheet {
+    display: inline-block;
+  }
+
+  /* Hero becomes single column */
+  #details-hero {
+    grid-template-columns: 1fr;
+  }
+
+  #evolution-content {
+    max-height: none;
+  }
+
+  /* Stack description + stats vertically on mobile */
+  .details-body-row {
+    grid-template-columns: 1fr;
+  }
+
+  .details-body-right {
+    justify-self: stretch;
+  }
+
+  .details-body-right canvas {
+    width: 100%;
+    height: auto;
+    max-width: 520px;
+  }
+
+  /* Prevent background scroll while overlays are open */
+  body.is-sidebar-open #details,
+  body.is-team-open #details {
+    overflow: hidden;
+  }
+}
+
+/* If overlays are open, prevent page scrolling */
+body.is-sidebar-open,
+body.is-team-open {
+  overflow: hidden;
+}

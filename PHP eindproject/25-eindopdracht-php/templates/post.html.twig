@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <article>
+        <header>
+            <h2>{{ post.title }}</h2>
+            <p>
+                {{ t('post.by') }} {{ author.displayName }}
+                · {{ t('post.published_on') }} {{ post.publishedAt | date('d-m-Y H:i') }}
+                {% if post.updatedAt %}
+                    · {{ t('post.updated_on') }} {{ post.updatedAt | date('d-m-Y H:i') }}
+                {% endif %}
+            </p>
+        </header>
+
+        {{ post.content | raw }}
+
+        {% if currentUser and currentUser.id == post.authorId %}
+            <footer>
+                <a href="{{ basePath }}/edit/{{ post.slug }}" role="button">{{ t('post.edit') }}</a>
+                <a href="{{ basePath }}/delete/{{ post.slug }}"
+                   role="button" class="secondary"
+                   onclick="return confirm('{{ t('post.confirm_delete') }}')">
+                    {{ t('post.delete') }}
+                </a>
+            </footer>
+        {% endif %}
+    </article>
+
+    <hr>
+
+    {# ── Comments ────────────────────────────────────────────── #}
+    <section id="comments">
+        <h2>{{ t('comment.title') }} ({{ comments | length }})</h2>
+
+        {% if commentErrors is defined and commentErrors is not empty %}
+            {% for error in commentErrors %}
+                <p><mark>{{ error }}</mark></p>
+            {% endfor %}
+        {% endif %}
+
+        {% if comments is empty %}
+            <p>{{ t('comment.no_comments') }}</p>
+        {% else %}
+            {% for entry in comments %}
+                <article>
+                    {% if entry.comment.isDeleted %}
+                        {# ── Deleted comment: show replacement message ── #}
+                        <p><em>
+                            {% if entry.comment.deletionReason %}
+                                {{ t('comment.deleted_reason', {reason: entry.comment.deletionReason}) }}
+                            {% else %}
+                                {{ t('comment.deleted') }}
+                            {% endif %}
+                        </em></p>
+                    {% else %}
+                        <header>
+                            <strong>{{ entry.authorName }}</strong>
+                            · <small>{{ entry.comment.createdAt | date('d-m-Y H:i') }}</small>
+                        </header>
+                        {{ entry.comment.content | raw }}
+
+                        {# ── Moderate button for logged-in users ── #}
+                        {% if currentUser %}
+                            <footer>
+                                <a href="{{ basePath }}/delete-comment/{{ entry.comment.id }}"
+                                   role="button" class="secondary outline"
+                                   style="font-size: 0.8em; padding: 0.3em 0.6em;">
+                                    {{ t('post.delete') }}
+                                </a>
+                            </footer>
+                        {% endif %}
+                    {% endif %}
+                </article>
+            {% endfor %}
+        {% endif %}
+
+        {# ── Comment form ────────────────────────────────────── #}
+        <h3>{{ t('comment.write') }}</h3>
+
+        {% if currentUser %}
+            <p><small>{{ t('comment.post_as_user') }} <strong>{{ currentUser.displayName }}</strong></small></p>
+        {% else %}
+            <p><small>{{ t('comment.post_as_visitor') }}</small></p>
+        {% endif %}
+
+        <form method="post" action="{{ basePath }}/comment/{{ post.slug }}">
+            {% if not currentUser %}
+                <label>
+                    {{ t('comment.name') }}
+                    <input type="text" name="visitor_name" value="{{ commentName | default('') }}" required>
+                </label>
+            {% endif %}
+
+            <label>
+                {{ t('comment.write') }}
+                <textarea id="wysiwyg-comment" name="content" rows="4">{{ commentContent | default('') }}</textarea>
+            </label>
+
+            <button type="submit">{{ t('comment.submit') }}</button>
+        </form>
+    </section>
+
+    <p><a href="{{ basePath }}/">← {{ t('nav.home') }}</a></p>
+
+    <script src="{{ basePath }}/js/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: '#wysiwyg-comment',
+            license_key: 'gpl',
+            plugins: 'lists link',
+            toolbar: 'bold italic underline | bullist numlist | link | code',
+            menubar: false,
+            branding: false,
+            promotion: false,
+            height: 200,
+            skin: 'oxide-dark',
+            content_css: 'dark',
+        });
+    </script>
+{% endblock %}

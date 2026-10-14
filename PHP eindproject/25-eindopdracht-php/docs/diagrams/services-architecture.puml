@@ -1,0 +1,124 @@
+@startuml
+title Page 2 — Services & Infrastructure (Boundaries)
+
+skinparam classAttributeIconSize 0
+
+' --- Entities referenced (as external) ---
+class User
+class Post
+class Comment
+
+' --- Repositories (PDO-backed) ---
+class UserRepository {
+  + findById(id: int): User?
+  + findByUsername(username: string): User?
+  + save(user: User): void
+  + changeRole(userId: int, role: UserRole): void
+  + deactivate(userId: int, when: DateTimeImmutable): void
+}
+
+class PostRepository {
+  + findById(id: int): Post?
+  + findBySlug(slug: string): Post?
+  + listIndex(limit: int, offset: int, sort: PostSort): Post[]
+  + search(term: string, limit: int, offset: int, sort: PostSort): Post[]
+  + save(post: Post): void
+  + deleteSoft(postId: int, byUserId: int): void
+}
+
+class CommentRepository {
+  + listForPost(postId: int): Comment[]
+  + save(comment: Comment): void
+  + softDelete(commentId: int, byUserId: int, reason: string?): void
+  + purgeAnonymize(commentId: int, byUserId: int): void
+  + redactAllByUser(userId: int, byUserId: int): int
+}
+
+enum PostSort {
+  NEW_TO_OLD
+  OLD_TO_NEW
+  AUTHOR_AZ
+  AUTHOR_ZA
+}
+
+' --- Application services (policy + validation) ---
+class AuthService {
+  + login(username: string, password: string): void
+  + logout(): void
+  + currentUser(): User?
+  + requireLoggedIn(): User
+  + requireRole(role: UserRole): User
+}
+
+class PostService {
+  + createPost(author: User, title: string, content: string): Post
+  + editPost(actor: User, postId: int, title: string, content: string): Post
+  + deletePost(actor: User, postId: int): void
+}
+
+class CommentService {
+  + addComment(postId: int, visitorName: string, content: string, ip: string): Comment
+  + addReply(postId: int, parentCommentId: int, visitorName: string, content: string, ip: string): Comment
+  + deleteComment(actor: User, commentId: int, reason: string?): void
+  + purgeComment(actor: User, commentId: int): void
+}
+
+class PermissionService {
+  + canEditPost(actor: User, post: Post): bool
+  + canDeletePost(actor: User, post: Post): bool
+  + canDeleteComment(actor: User, comment: Comment): bool
+  + canPurge(actor: User): bool
+}
+
+class BlacklistService {
+  + validateText(text: string): void
+}
+
+class Slugger {
+  + slugify(title: string): string
+  + ensureUnique(candidate: string): string
+}
+
+class MailerService {
+  + sendCommentNotification(post: Post, comment: Comment): void
+}
+
+class LastVisitService {
+  + getLastVisit(): DateTimeImmutable?
+  + setLastVisit(now: DateTimeImmutable): void
+}
+
+' --- Dependencies (direction shows "uses") ---
+AuthService --> UserRepository
+PostService --> PostRepository
+PostService --> PermissionService
+PostService --> Slugger
+PostService --> BlacklistService
+
+CommentService --> CommentRepository
+CommentService --> PostRepository
+CommentService --> PermissionService
+CommentService --> BlacklistService
+CommentService --> MailerService
+
+PermissionService --> User
+PermissionService --> Post
+PermissionService --> Comment
+
+Slugger --> PostRepository : checks slug uniqueness
+MailerService --> Post : reads author email
+MailerService --> Comment : includes comment
+
+LastVisitService ..> AuthService : independent of auth
+
+note right of PostRepository
+  Search (S1): LIKE-based.
+  Pagination (A1): LIMIT/OFFSET.
+end note
+
+note right of CommentRepository
+  Purge policy (P2):
+  anonymize content and null IP.
+end note
+
+@enduml

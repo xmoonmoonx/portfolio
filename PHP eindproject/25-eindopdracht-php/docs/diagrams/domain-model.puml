@@ -1,0 +1,78 @@
+@startuml
+title Page 1 — Domain Model (Entities)
+
+skinparam classAttributeIconSize 0
+
+class User {
+  - id: int
+  - username: string
+  - passwordHash: string
+  - email: string
+  - role: UserRole
+  - createdAt: DateTimeImmutable
+  - deletedAt: DateTimeImmutable?
+  --
+  + isActive(): bool
+  + hasRole(role: UserRole): bool
+}
+
+enum UserRole {
+  AUTHOR
+  MODERATOR
+  ADMIN
+}
+
+class Post {
+  - id: int
+  - authorId: int
+  - title: string
+  - slug: string
+  - content: string
+  - publishedAt: DateTimeImmutable
+  - updatedAt: DateTimeImmutable?
+  - status: PostStatus
+  --
+  + isPublished(): bool
+}
+
+enum PostStatus {
+  PUBLISHED
+  DRAFT
+}
+
+class Comment {
+  - id: int
+  - postId: int
+  - parentCommentId: int?
+  - createdByUserId: int?
+  - visitorName: string?
+  - content: string
+  - ipAddress: string?
+  - createdAt: DateTimeImmutable
+  - deletedAt: DateTimeImmutable?
+  - deletedByUserId: int?
+  - deletionReason: string?
+  - purgedAt: DateTimeImmutable?
+  - purgedByUserId: int?
+  --
+  + isDeleted(): bool
+  + isPurged(): bool
+}
+
+' Relationships (conceptual)
+User "1" --> "0..*" Post : authors
+Post "1" --> "0..*" Comment : has
+Comment "0..1" --> "0..*" Comment : parent
+User "0..1" --> "0..*" Comment : createdBy
+User "0..1" --> "0..*" Comment : deletedBy
+User "0..1" --> "0..*" Comment : purgedBy
+
+note right of Comment
+  Threading is structural:
+  parentCommentId nullable.
+  Depth<=1 enforced later
+  in service layer.
+end note
+
+@enduml
+

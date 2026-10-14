@@ -1,0 +1,24 @@
+{
+  "nav.pokemon": "ポケモン",
+
+  "details.loading": "#{id} を読み込み中…",
+  "details.error": "エラーが発生しました。",
+  "details.retry": "再試行",
+  "details.noDescription": "説明がありません。",
+  "details.hw": "高さ: {h} m • 重さ: {w} kg",
+  "details.generation": "世代: {gen} • {region}",
+  "details.generationUnknown": "世代: —",
+  "details.addToTeam": "チームに追加",
+
+  "evolution.none": "進化データがありません。",
+  "evolution.view": "このポケモンを見る",
+  "evolution.unknown": "不明",
+
+  "team.manage": "チーム",
+  "team.manageLong": "チーム管理",
+  "team.removeTitle": "チームから外す",
+  "team.confirmRemove": "このポケモンをチームから外しますか？",
+  "team.full": "チームは満員です（6匹）。",
+
+  "ui.close": "閉じる"
+}

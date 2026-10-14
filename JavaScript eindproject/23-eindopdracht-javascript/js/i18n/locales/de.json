@@ -1,0 +1,24 @@
+{
+  "nav.pokemon": "Pokémon",
+
+  "details.loading": "Lade #{id}…",
+  "details.error": "Etwas ist schiefgelaufen.",
+  "details.retry": "Erneut versuchen",
+  "details.noDescription": "Keine Beschreibung verfügbar.",
+  "details.hw": "Größe: {h} m • Gewicht: {w} kg",
+  "details.generation": "Generation: {gen} • {region}",
+  "details.generationUnknown": "Generation: —",
+  "details.addToTeam": "Zum Team hinzufügen",
+
+  "evolution.none": "Keine Evolutionsdaten.",
+  "evolution.view": "Dieses Pokémon ansehen",
+  "evolution.unknown": "Unbekannt",
+
+  "team.manage": "Team",
+  "team.manageLong": "Team verwalten",
+  "team.removeTitle": "Aus dem Team entfernen",
+  "team.confirmRemove": "Dieses Pokémon aus deinem Team entfernen?",
+  "team.full": "Dein Team ist voll (6 Pokémon).",
+
+  "ui.close": "Schließen"
+}

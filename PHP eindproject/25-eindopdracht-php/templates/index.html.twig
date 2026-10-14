@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <h2>{{ t('index.title') }}</h2>
+
+    {# ── Search form ───────────────────────────────────────── #}
+    <form method="get" action="{{ basePath }}/search" role="search">
+        <fieldset role="group">
+            <input type="search" name="q" value="{{ query | default('') }}" placeholder="{{ t('search.placeholder') }}">
+            <button type="submit">{{ t('search.submit') }}</button>
+        </fieldset>
+    </form>
+
+    {# ── Sort controls ─────────────────────────────────────── #}
+    {% if not isSearch | default(false) %}
+    <details>
+        <summary>{% if sort == 'old' %}{{ t('sort.oldest') }}{% elseif sort == 'author_az' %}{{ t('sort.author_az') }}{% elseif sort == 'author_za' %}{{ t('sort.author_za') }}{% else %}{{ t('sort.newest') }}{% endif %}</summary>
+        <nav>
+            <a href="{{ basePath }}/?sort=new">{{ t('sort.newest') }}</a>
+            <a href="{{ basePath }}/?sort=old">{{ t('sort.oldest') }}</a>
+            <a href="{{ basePath }}/?sort=author_az">{{ t('sort.author_az') }}</a>
+            <a href="{{ basePath }}/?sort=author_za">{{ t('sort.author_za') }}</a>
+        </nav>
+    </details>
+    {% endif %}
+
+    {# ── Search results header ─────────────────────────────── #}
+    {% if isSearch | default(false) %}
+        <p>{{ t('search.results_for') }}: <strong>{{ query }}</strong></p>
+    {% endif %}
+
+    {# ── Post listing ──────────────────────────────────────── #}
+    {% if posts is empty %}
+        {% if isSearch | default(false) %}
+            <p>{{ t('search.no_results') }}</p>
+        {% else %}
+            <p>{{ t('index.welcome') }}</p>
+        {% endif %}
+    {% else %}
+        {% for entry in posts %}
+            <article>
+                <header>
+                    <h2>
+                        <a href="{{ basePath }}/{{ entry.post.slug }}">{{ entry.post.title }}</a>
+                    </h2>
+                    <small>
+                        {{ t('post.by') }} {{ entry.authorName }}
+                        · {{ t('post.published_on') }} {{ entry.post.publishedAt | date('d-m-Y') }}
+                    </small>
+                </header>
+                <p>{{ entry.post.content | striptags | slice(0, 200) }}{% if entry.post.content | striptags | length > 200 %}…{% endif %}</p>
+                <footer>
+                    <a href="{{ basePath }}/{{ entry.post.slug }}">{{ t('index.read_more') }} →</a>
+                </footer>
+            </article>
+        {% endfor %}
+    {% endif %}
+
+    {# ── Pagination ────────────────────────────────────────── #}
+    {# 
+    Pagination currently renders all pages (1..totalPages).
+    If published posts approach ~30+ (6+ pages with postsPerPage=5),
+    consider implementing windowed pagination.
+    #}
+
+    {% if totalPages > 1 %}
+        <nav>
+            {% set pageBase = isSearch | default(false) ? basePath ~ '/search?q=' ~ query ~ '&' : basePath ~ '/?sort=' ~ sort ~ '&' %}
+
+            {% if page > 1 %}
+                <a href="{{ pageBase }}page={{ page - 1 }}">← </a>
+            {% endif %}
+
+            {% for p in 1..totalPages %}
+                {% if p == page %}
+                    <strong>{{ p }}</strong>
+                {% else %}
+                    <a href="{{ pageBase }}page={{ p }}">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page < totalPages %}
+                <a href="{{ pageBase }}page={{ page + 1 }}"> →</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

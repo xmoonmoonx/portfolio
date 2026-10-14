@@ -1,0 +1,22 @@
+{
+    "name": "kevin/blog",
+    "description": "PHP blog system — final assignment",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ezyang/htmlpurifier": "^4.19",
+        "tinymce/tinymce": "^8.3",
+        "twig/twig": "^3.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

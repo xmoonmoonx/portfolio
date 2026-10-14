@@ -1,0 +1,88 @@
+Project structure snapshot
+Generated on: Wed Sep 30 13:12:38 CEST 2026
+
+.
+├── ai-context.md
+├── composer.json
+├── composer.lock
+├── config
+│   └── database.php
+├── database
+│   ├── schema.sql
+│   ├── seed-posts.sql
+│   └── seed.sql
+├── DEV_SOP.md
+├── docs
+│   ├── architecture.md
+│   ├── assignment-spec.md
+│   ├── decisions.md
+│   ├── diagrams
+│   │   ├── domain-model.puml
+│   │   ├── domain.png
+│   │   ├── presentation
+│   │   │   ├── 2Ontwerp_en_Structuur_van_een_blog.pptx
+│   │   │   ├── Architecture layer diagram.pdf
+│   │   │   ├── conversation-moderation-permissions.md
+│   │   │   ├── header system diagram.pdf
+│   │   │   ├── presentation-talking-points.md
+│   │   │   ├── Request Flow Diagram extended.pdf
+│   │   │   ├── Request Flow Diagram.pdf
+│   │   │   └── v2 ai workflow diagram.pdf
+│   │   ├── services-architecture.puml
+│   │   ├── services-current.md
+│   │   ├── services.png
+│   │   └── system-diagrams.md
+│   ├── documentation-index.md
+│   ├── header-convention.md
+│   ├── HEADERS_BROKEN.md
+│   ├── HEADERS.md
+│   ├── known-limitations.md
+│   ├── project-structure.txt
+│   ├── rejected-decisions.md
+│   ├── scaffolding.md
+│   └── vervallen-eisen.txt
+├── public
+│   ├── css
+│   │   └── pico.min.css
+│   ├── index.php
+│   └── js
+├── README.md
+├── src
+│   ├── Domain
+│   │   ├── Comment.php
+│   │   ├── Post.php
+│   │   ├── PostStatus.php
+│   │   ├── User.php
+│   │   └── UserRole.php
+│   ├── Infrastructure
+│   │   ├── BlacklistRepository.php
+│   │   ├── CommentRepository.php
+│   │   ├── PostRepository.php
+│   │   └── UserRepository.php
+│   └── Service
+│       ├── AuthService.php
+│       ├── BlacklistService.php
+│       ├── SanitizationService.php
+│       ├── Slugger.php
+│       └── Translator.php
+├── templates
+│   ├── 403.html.twig
+│   ├── 404.html.twig
+│   ├── base.html.twig
+│   ├── delete-comment.html.twig
+│   ├── index.html.twig
+│   ├── login.html.twig
+│   ├── post-form.html.twig
+│   └── post.html.twig
+├── tools
+│   ├── extract-headers.sh
+│   ├── generate-structure.sh
+│   ├── githooks
+│   │   └── pre-commit
+│   └── setup-hooks.sh
+└── translations
+    ├── en.php
+    ├── es.php
+    └── nl.php
+
+17 directories, 66 files

@@ -1,0 +1,14 @@
+# Reinstallable dependencies, anywhere in the repo
+node_modules/
+vendor/
+
+# macOS files
+.DS_Store
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Generated working exports
+*.generated.*

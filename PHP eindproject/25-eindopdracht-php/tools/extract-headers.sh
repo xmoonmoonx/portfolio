@@ -1,0 +1,311 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ---------------------------------------------
+# extract-headers.sh (v1)
+# Generates:
+#   - docs/HEADERS.md
+#   - docs/HEADERS_BROKEN.md
+#
+# Contract highlights:
+#   - Only considers headers if @HEADER_START appears within first 10 lines.
+#   - Extracts from @HEADER_START to @HEADER_END (inclusive).
+#   - Max header lines: 120 (TOO_LONG if exceeded).
+#   - Broken headers list contains paths + reason only (no content).
+#   - Adds timestamp (UTC ISO-8601) + short git HEAD hash (base revision).
+# ---------------------------------------------
+
+START_TOKEN='@HEADER_START'
+END_TOKEN='@HEADER_END'
+
+TOP_SCAN_LINES=10
+MAX_HEADER_LINES=120
+
+OUT_HEADERS="docs/HEADERS.md"
+OUT_BROKEN="docs/HEADERS_BROKEN.md"
+
+# ---- Scope (v1) ----
+EXCLUDE_FILES=()
+
+INCLUDE_JS=1
+PHP_ROOTS=( "src" "public" )
+JS_ROOTS=( "src" "public" )
+
+# Directory excludes (pruned by find).
+EXCLUDE_DIRS=(
+  "vendor"
+  "node_modules"
+  ".git"
+  "public/js/tinymce"
+)
+
+# Global prune args array (Bash 3.2 compatible)
+PRUNE_ARGS=()
+
+build_prune_args() {
+  PRUNE_ARGS=( "(" )
+  local first=1
+  local d
+  for d in "${EXCLUDE_DIRS[@]}"; do
+    if [[ $first -eq 0 ]]; then
+      PRUNE_ARGS+=( -o )
+    fi
+    first=0
+    # IMPORTANT: find sees paths like "./public/js/tinymce", so prune must match "./..."
+    PRUNE_ARGS+=( -path "./$d" -o -path "./$d/*" )
+  done
+  PRUNE_ARGS+=( ")" -prune -o )
+}
+
+# ---- Helpers ----
+utc_now() { date -u +"%Y-%m-%dT%H:%M:%SZ"; }
+
+git_head_short() {
+  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    if git rev-parse --verify HEAD >/dev/null 2>&1; then
+      git rev-parse --short HEAD 2>/dev/null || echo "(unknown)"
+    else
+      echo "(no commits yet)"
+    fi
+  else
+    echo "(unknown)"
+  fi
+}
+
+is_excluded_file() {
+  local p="$1"
+  local ex
+  for ex in "${EXCLUDE_FILES[@]-}"; do
+    if [[ "$p" == "$ex" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+trim() {
+  echo "$1" | sed -e 's/\r//g' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
+}
+
+has_start_token_in_top_lines() {
+  local file="$1"
+  local line
+  while IFS= read -r line; do
+    if [[ "$(trim "$line")" == "$START_TOKEN" ]]; then
+      return 0
+    fi
+  done < <(head -n "$TOP_SCAN_LINES" "$file" 2>/dev/null || true)
+  return 1
+}
+
+extract_header_block() {
+  local file="$1"
+  awk -v start="$START_TOKEN" -v end="$END_TOKEN" -v max="$MAX_HEADER_LINES" '
+  function trim(s){ gsub(/\r/, "", s); sub(/^[[:space:]]+/, "", s); sub(/[[:space:]]+$/, "", s); return s }
+  BEGIN { in_block=0; count=0; saw_start=0; saw_end=0 }
+  {
+    t=trim($0)
+    if (!in_block && t==start) { in_block=1; saw_start=1 }
+    if (in_block) {
+      count++
+      if (count > max) { exit 11 }
+      print $0
+      if (t==end) { saw_end=1; exit 0 }
+    }
+  }
+  END {
+    if (saw_end) exit 0
+    if (saw_start) exit 10
+    exit 12
+  }
+' "$file"
+  return $?
+}
+
+mkdir -p docs
+
+GEN_ON="$(utc_now)"
+BASE_REV="$(git_head_short)"
+
+tmp_list="$(mktemp)"
+tmp_headers="$(mktemp)"
+tmp_broken="$(mktemp)"
+trap 'rm -f "$tmp_list" "$tmp_headers" "$tmp_broken"' EXIT
+
+build_prune_args
+
+collect_files_for_root() {
+  local root="$1"
+  local ext="$2"
+
+  if [[ ! -d "$root" ]]; then
+    return 0
+  fi
+
+  # Run find from project root, prune excluded dirs, and only include files under the root prefix.
+  find . "${PRUNE_ARGS[@]}" -type f -path "./$root/*" -name "$ext" -print >> "$tmp_list"
+}
+
+# PHP files
+for root in "${PHP_ROOTS[@]}"; do
+  collect_files_for_root "$root" "*.php"
+done
+
+# JS files (optional)
+if [[ "$INCLUDE_JS" -eq 1 ]]; then
+  for root in "${JS_ROOTS[@]}"; do
+    collect_files_for_root "$root" "*.js"
+    collect_files_for_root "$root" "*.mjs"
+  done
+fi
+
+# Normalize list: remove leading ./, de-dupe + sort
+sed 's#^\./##' "$tmp_list" | sort -u > "${tmp_list}.sorted"
+mv "${tmp_list}.sorted" "$tmp_list"
+
+eligible=0
+valid=0
+broken=0
+missing=0
+
+while IFS= read -r file; do
+  if is_excluded_file "$file"; then
+    continue
+  fi
+
+  eligible=$((eligible + 1))
+
+  if ! has_start_token_in_top_lines "$file"; then
+    missing=$((missing + 1))
+    continue
+  fi
+
+  set +e
+  header_out="$(extract_header_block "$file")"
+  rc=$?
+  set -e
+
+  if [[ $rc -eq 0 ]]; then
+    valid=$((valid + 1))
+    {
+      printf "%s\t<<HEADER>>\n" "$file"
+      printf "%s\n" "$header_out"
+      printf "<<ENDHEADER>>\n"
+    } >> "$tmp_headers"
+  elif [[ $rc -eq 10 ]]; then
+    broken=$((broken + 1))
+    printf "%s\tMISSING_END_TOKEN\n" "$file" >> "$tmp_broken"
+  elif [[ $rc -eq 11 ]]; then
+    broken=$((broken + 1))
+    printf "%s\tTOO_LONG\n" "$file" >> "$tmp_broken"
+  else
+    broken=$((broken + 1))
+    printf "%s\tEXTRACTION_ERROR_%d\n" "$file" "$rc" >> "$tmp_broken"
+  fi
+done < "$tmp_list"
+
+pct() {
+  local num="$1"
+  local den="$2"
+  if [[ "$den" -eq 0 ]]; then
+    echo "0.0%"
+    return
+  fi
+  awk -v n="$num" -v d="$den" 'BEGIN { printf "%.1f%%", (n/d)*100 }'
+}
+
+coverage="$(pct "$valid" "$eligible")"
+
+{
+  echo "# Extracted Headers (v1)"
+  echo
+  echo "Generated by: extract-headers (v1)"
+  echo "Generated on: ${GEN_ON} (UTC)"
+  echo "Base revision: ${BASE_REV} (git HEAD at generation time)"
+  echo
+  echo "Scan rules:"
+  echo "  Start token must appear within first ${TOP_SCAN_LINES} lines"
+  echo "  Max header lines: ${MAX_HEADER_LINES}"
+  echo "  Tokens: ${START_TOKEN} … ${END_TOKEN}"
+  echo
+  echo "Coverage summary:"
+  echo "  Eligible files: ${eligible}"
+  echo "  Valid headers:   ${valid}"
+  echo "  Broken headers:  ${broken}"
+  echo "  Missing headers: ${missing}"
+  echo "  Coverage:        ${coverage}"
+  echo
+} > "$OUT_HEADERS"
+
+if [[ -s "$tmp_headers" ]]; then
+  awk -F'\t' '
+    $2=="<<HEADER>>" {
+      path=$1
+      print "## " path "\n"
+      print "```text"
+      inblock=1
+      next
+    }
+    $0=="<<ENDHEADER>>" {
+      print "```"
+      print ""
+      inblock=0
+      next
+    }
+    {
+      if (inblock) print $0
+    }
+  ' "$tmp_headers" >> "$OUT_HEADERS"
+else
+  {
+    echo "_No valid headers found._"
+    echo
+  } >> "$OUT_HEADERS"
+fi
+
+{
+  echo "# Broken Headers (v1)"
+  echo
+  echo "Generated by: extract-headers (v1)"
+  echo "Generated on: ${GEN_ON} (UTC)"
+  echo "Base revision: ${BASE_REV} (git HEAD at generation time)"
+  echo
+  echo "Scan rules:"
+  echo "  Start token must appear within first ${TOP_SCAN_LINES} lines"
+  echo "  Max header lines: ${MAX_HEADER_LINES}"
+  echo "  Tokens: ${START_TOKEN} … ${END_TOKEN}"
+  echo
+  echo "Summary:"
+  echo "  Eligible files: ${eligible}"
+  echo "  Valid headers:   ${valid}"
+  echo "  Broken headers:  ${broken}"
+  echo "  Missing headers: ${missing}"
+  echo "  Coverage:        ${coverage}"
+  echo
+} > "$OUT_BROKEN"
+
+if [[ -s "$tmp_broken" ]]; then
+  sort -t $'\t' -k2,2 -k1,1 "$tmp_broken" > "${tmp_broken}.sorted"
+  mv "${tmp_broken}.sorted" "$tmp_broken"
+
+  awk -F'\t' '
+    BEGIN { cur="" }
+    {
+      path=$1; reason=$2
+      if (reason!=cur) {
+        cur=reason
+        print "## " reason "\n"
+      }
+      print "- " path
+    }
+  ' "$tmp_broken" >> "$OUT_BROKEN"
+else
+  {
+    echo "_No broken headers detected._"
+    echo
+  } >> "$OUT_BROKEN"
+fi
+
+echo "Wrote:"
+echo "  - $OUT_HEADERS"
+echo "  - $OUT_BROKEN"

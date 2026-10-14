@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ pageTitle | default(t('index.title')) }}</title>
+    <link rel="stylesheet" href="{{ basePath }}/css/pico.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><h1><strong>{{ t('site.title') }}</strong></h1></li>
+            </ul>
+            <ul>
+                <li><a href="{{ basePath }}/">{{ t('nav.home') }}</a></li>
+                {% if currentUser %}
+                    <li><a href="{{ basePath }}/new">{{ t('nav.new_post') }}</a></li>
+                    <li><a href="{{ basePath }}/logout">{{ t('nav.logout') }} ({{ currentUser.displayName }})</a></li>
+                {% else %}
+                    <li><a href="{{ basePath }}/login">{{ t('nav.login') }}</a></li>
+                {% endif %}
+                <li>
+                    {% for loc in availableLocales %}
+                        {% if loc == locale %}
+                            <strong>{{ loc | upper }}</strong>
+                        {% else %}
+                            <a href="{{ basePath }}/lang?locale={{ loc }}">{{ loc | upper }}</a>
+                        {% endif %}
+                        {% if not loop.last %} · {% endif %}
+                    {% endfor %}
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <small>{{ t('footer.copyright', {year: "now" | date("Y")}) }}</small>
+        <br>
+        <small>
+            {% if lastVisited %}
+                {{ t('last_visit', {datetime: lastVisited}) }}
+            {% else %}
+                {{ t('last_visit.first') }}
+            {% endif %}
+        </small>
+    </footer>
+</body>
+</html>

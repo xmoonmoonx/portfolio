@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# pre-commit 
+# - Regenerates docs/project-structure.txt via tools/generate-structure.sh
+# - Auto-stages the generated file so commits always include the up-to-date snapshot
+# Assumes this hook lives at:
+# tools/githooks/pre-commit
+# and project root is two levels up.
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "${REPO_ROOT}" ]]; then
+  echo "[pre-commit] Not inside a git repo; skipping."
+  exit 0
+fi
+
+# Resolve project directory from this hook's location:
+# tools/githooks/pre-commit -> project root is two levels up
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "${HOOK_DIR}/../.." && pwd)"
+cd "$PROJECT_DIR"
+
+echo "[pre-commit] Generating project structure snapshot..."
+./tools/generate-structure.sh
+
+# Stage only the generated structure snapshot (do NOT git add .)
+if [[ -f "docs/project-structure.txt" ]]; then
+  git add "docs/project-structure.txt"
+  echo "[pre-commit] Staged docs/project-structure.txt"
+else
+  echo "[pre-commit] WARNING: docs/project-structure.txt not found after generation."
+fi
+
+# --- Header extraction ---
+echo "[pre-commit] Extracting headers..."
+./tools/extract-headers.sh
+git add "docs/HEADERS.md" "docs/HEADERS_BROKEN.md"
+
+exit 0

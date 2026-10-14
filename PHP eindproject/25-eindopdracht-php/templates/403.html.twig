@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <h2>{{ t('error.403.title') }}</h2>
+    <p>{{ t('error.403.message') }}</p>
+    <p><a href="{{ basePath }}/">{{ t('error.403.back') }}</a></p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{
+  "nav.pokemon": "Pokémon",
+
+  "details.loading": "Chargement #{id}…",
+  "details.error": "Une erreur est survenue.",
+  "details.retry": "Réessayer",
+  "details.noDescription": "Aucune description disponible.",
+  "details.hw": "Taille : {h} m • Poids : {w} kg",
+  "details.generation": "Génération : {gen} • {region}",
+  "details.generationUnknown": "Génération : —",
+  "details.addToTeam": "Ajouter à l’équipe",
+
+  "evolution.none": "Aucune donnée d’évolution.",
+  "evolution.view": "Voir ce Pokémon",
+  "evolution.unknown": "Inconnu",
+
+  "team.manage": "Équipe",
+  "team.manageLong": "Gérer l’équipe",
+  "team.removeTitle": "Retirer de l’équipe",
+  "team.confirmRemove": "Retirer ce Pokémon de votre équipe ?",
+  "team.full": "Votre équipe est pleine (6 Pokémon).",
+
+  "ui.close": "Fermer"
+}
