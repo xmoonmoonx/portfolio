@@ -8,8 +8,11 @@ source-confidence: unverified
 # Stage Zuyd: portfolioselectie in voorbereiding
 
 AI-concept voor een latere toelichting in Kevins eigen woorden. Deze selectie is nog
-niet vrijgegeven voor publicatie. De bronbestanden zijn op 2026-10-14 ongewijzigd
-gekopieerd; hun oorspronkelijke status blijft gelden. Toestemming voor institutioneel
+niet vrijgegeven voor publicatie. De meeste gekozen voorbeelden zijn aanwezig; de
+volgende stap is vooral de begeleidende uitleg schrijven. De handleidingen en
+werkwijzedocumenten zijn op 2026-10-14 ongewijzigd gekopieerd; hun oorspronkelijke
+status blijft gelden. De VR-uitleenplanner is een afzonderlijke portfolioadaptatie met
+fictieve gegevens. Toestemming voor institutioneel
 materiaal, beeldgebruik en huisstijl moet nog worden vastgesteld.
 
 Volgens Kevin leerde hij de voor hem onbekende apparaten kennen met fabrikantbronnen
@@ -20,6 +23,13 @@ door Kevin geschreven of gecontroleerd werk.
 
 ## Voorbeelden
 
+- **VR-uitleenplanner:** [demo, gebruik en technische toelichting](vr-uitleenplanner/README.md).
+  Het Excel-bestand en de zelfstandige Python-builder zijn aanwezig. Volgens de
+  bijbehorende documentatie bevat de demo fictieve operationele gegevens en zijn de
+  scenario's in Excel gecontroleerd. Kevin stuurde het oorspronkelijke probleem aan;
+  Claude koos en implementeerde de Python/Excel-werkwijze. De portfolioadaptatie is met
+  Codex gemaakt. De nog te schrijven persoonlijke toelichting kan vooral gaan over
+  het uitleenprobleem, eisen, afwegingen en controle van de aanbevelingen.
 - **BlazePods, eerste handleiding:** [Markdown-werkversie](handleidingen/blazepods/blazepod_draft.md)
   en [geannoteerd schermbeeld](handleidingen/blazepods/blazepod%20ui%20annotated.png).
   Volgens Kevin merkte Elze op dat studenten de verbindingsstappen herhaalden terwijl
@@ -49,10 +59,26 @@ toelichting op het omzetten van ervaring en voorkeuren in herbruikbare AI-instru
 Interne paden en benoemde reviewverantwoordelijkheden vragen nog om aanpassing.
 Deze kopieën zijn portfolioartefacten, geen nieuwe werkinstructies voor deze repository.
 
+## Nog te schrijven in eigen woorden
+
+De bestanden bieden al voorbeelden; de begeleidende teksten moeten duidelijk maken
+wat Kevin ermee wilde bereiken en welke bijdrage hij zelf leverde. Voorgestelde teksten:
+
+| Toelichting | Wat de lezer eruit moet kunnen halen |
+|---|---|
+| VR-uitleenplanner | Het oorspronkelijke probleem, de eisen aan beschikbaarheid en uitleenvolgorde, en één concreet voorbeeld van een aanbeveling of blokkade. Onderscheid de oorspronkelijke stageaanpak van de latere portfolioadaptatie. De technische gebruiksuitleg bestaat al. |
+| Handleidingen vergelijken | Wat bij BlazePods nog lastig bleek, welke lokale controles en redactionele keuzes bij Open Brush zijn vastgelegd en wat bij PLEO nog niet gecontroleerd is. Dit zijn verschillende apparaten en teksten, geen voor-en-na-versies van één handleiding. |
+| Samenwerken en instructies hergebruiken | Waarom afspraken en schrijfvoorkeuren werden vastgelegd, hoe daaruit de herbruikbare schrijfinstructies ontstonden en waarom de gegenereerde concepten daarna nog lokale controle nodig hadden. |
+
+Begin per tekst met het probleem en kies enkele concrete voorbeelden uit de aanwezige
+bestanden. Beschrijf eigen keuzes en controles, AI-uitwerking en feedback van Elze
+afzonderlijk. Koppel aantoonbare stappen aan het materiaal; benoem herinneringen en
+open vragen als zodanig. Deze index kan daarna worden ingekort tot een leeswijzer.
+
 ## Bestanden en herkomst
 
-Bron: repository `Internship-TS`. Alle bestandsnamen en inhoud zijn behouden.
-Onderstaande bronmappen verklaren de herkomst van de volledige bestandslijst:
+Bron van de 21 ongewijzigde kopieën: repository `Internship-TS`. Hun bestandsnamen en
+inhoud zijn behouden. Onderstaande bronmappen verklaren de herkomst van die kopieën:
 
 | Bestemming in deze selectie | Bronpad in Internship-TS |
 |---|---|
@@ -62,7 +88,16 @@ Onderstaande bronmappen verklaren de herkomst van de volledige bestandslijst:
 | `werkwijze/DEV_SOP.md` | `DEV_SOP.md` |
 | `_review/schrijf-zorgtechnologie-handleidingen/` | `gebruikershandleidingen/schrijf-zorgtechnologie-handleidingen/` |
 
+Daarnaast bevat `vr-uitleenplanner/` vier bestanden van de portfolioadaptatie. De
+[eigen README](vr-uitleenplanner/README.md) beschrijft de herkomst, wijzigingen en
+controles daarvan. Dit zijn geen ongewijzigde kopieën van de operationele werkboeken.
+
 ```text
+vr-uitleenplanner/
+  README.md
+  vr-uitleenplanner-demo-v1.xlsx
+  build-vr-demo.py
+  requirements.txt
 handleidingen/
   blazepods/
     blazepod_draft.md
@@ -100,8 +135,8 @@ _review/
 
 ## Controle en resterende voorbereiding
 
-Alle 21 kopieën zijn met SHA-256 vergeleken met de bronnen; de broninhoud is gelijk
-gebleven. Beide Markdown-afbeeldingslinks van Open Brush verwijzen naar de meegekopieerde
+Bij de kopieerronde op 2026-10-14 zijn alle 21 kopieën met SHA-256 vergeleken met de
+bronnen; de broninhoud was daarbij gelijk gebleven. Beide Markdown-afbeeldingslinks van Open Brush verwijzen naar de meegekopieerde
 screenshots. De drie PDF's, samen vijf pagina's, en de drie losse afbeeldingen zijn
 visueel bekeken. Daarbij zijn geen zichtbare persoonsgegevens of interne accountgegevens
 aangetroffen. Dit is geen volledige controle van metadata of verborgen inhoud.
@@ -111,11 +146,12 @@ portfolio-`.gitignore` uitgesloten. Deze lokale werkmap komt niet mee in een gew
 Git-checkout en is niet bedoeld voor publicatie. Negeerregels verwijderen geen bestanden
 uit een handmatig gekopieerde map of ZIP.
 
-Nog nodig: de BlazePods-versies en feedbackverwerking vergelijken, PLEO's bewerkingsgeschiedenis
-bevestigen, de vergelijking in eigen woorden toelichten en toestemming, bronvermelding,
+Naast het schrijfwerk blijft nodig: de BlazePods-versies en feedbackverwerking vergelijken,
+PLEO's bewerkingsgeschiedenis bevestigen en toestemming, bronvermelding,
 metadata en eventuele verborgen inhoud controleren vóór delen. Ook de galerijbeelden in
 de Open Brush-screenshot vragen aandacht bij de beoordeling van beeldrechten.
 
-Niet meegenomen: de reserveringsgids, VR-werkboeken en bouwscripts, Virtualizer-pakketten,
+Niet meegenomen: de reserveringsgids, oorspronkelijke operationele VR-werkboeken en
+bouwscripts, Virtualizer-pakketten,
 contextbestanden, inbox, logs, algemene TODO, fabrikantcollecties, institutionele sjablonen,
 handleidingen van collega's en de publicatie-audit.

@@ -7,6 +7,9 @@ source-confidence: unverified
 
 # Portfolio van Kevin van Dijk
 
+> AI-concept als uitgangspunt voor mijn eigen formulering. De meeste voorbeeldbestanden
+> staan inmiddels in deze repository; de begeleidende portfolioteksten moeten nog worden geschreven.
+
 Ik ben MBO-student software development, met een basis in webontwikkeling en interesse in breder softwarewerk, vooral Python, data en systemen. In dit portfolio verzamel ik werk dat ik aan werkgevers wil laten zien en in een gesprek kan toelichten: wat ik wilde bereiken, welke keuzes ik maakte en hoe ik het resultaat controleerde.
 
 De volgorde hieronder laat zien hoe mijn werkwijze zich ontwikkelde: van een compact JavaScript-project, via een uitgebreider PHP-project met vastgelegde afspraken, naar praktische vraagstukken tijdens mijn stage.
@@ -19,7 +22,7 @@ Een compacte Pokédex met API-gegevens en een team dat lokaal wordt bewaard. Ik 
 
 Ik werkte toen met lange AI-gesprekken en kopieerde code handmatig naar mijn editor. Eerdere keuzes raakten uit beeld en afgewezen ideeën kwamen terug. De documentatie zit vooral in de toelichtingen bovenaan de bronbestanden.
 
-**[TODO: korte projecttoelichting toevoegen met concrete codevoorbeelden en mijn bijdrage.]**
+**[Nog te schrijven: korte projecttoelichting in mijn eigen woorden.]** Kies één of twee gedragsvoorbeelden uit de aanwezige code en leg uit waarom die belangrijk waren, wat mijn bijdrage was en wat AI uitwerkte. Waar ik niet meer weet of iets vooraf gepland was of tijdens uitproberen ontstond, laat ik dat open.
 
 ## 2. PHP: blog
 
@@ -29,14 +32,20 @@ Bij deze grotere opdracht legde ik eisen, architectuur, besluiten, afgewezen alt
 
 Mijn nadruk lag op specificeren, structuur en samenwerking. AI leverde veel implementatiecode; ik bepaalde eisen en prioriteiten, besprak voorstellen en controleerde de toepassing per feature door die te gebruiken en te proberen te breken. Dit project laat die werkwijze zien, zonder dat ik daarmee diepgaande PHP-kennis claim.
 
-**[TODO: projecttoelichting toevoegen met onderbouwde voorbeelden van besluitvorming, review en afbakening.]**
+**[Nog te schrijven: toelichting op mijn aanpak en keuzes.]** De projectdocumentatie is aanwezig. Gebruik een paar concrete voorbeelden om uit te leggen hoe ik eisen verduidelijkte, voorstellen beoordeelde, gedrag controleerde en de scope begrensde. Maak onderscheid tussen mijn eigen controles en bevindingen uit AI-review.
 
 ## 3. Stage: Technology Space, Zuyd Hogeschool
 
 Tijdens mijn stage werkte ik aan handleidingen, hardwarevraagstukken en ondersteuning van de uitleen. Daarbij keek ik naar de lokale situatie en naar wat studenten en docenten nodig hebben om apparatuur te gebruiken.
 
-**[TODO: materiaal selecteren voor de nu nog lege map Stage Zuyd.]** Kandidaten zijn een vergelijking tussen een AI-eerste versie en een door mij gecontroleerde handleiding, het VR-uitleenbestand en de Virtualizer-overdracht. Per voorbeeld moet nog duidelijk worden welk materiaal geschikt is om te delen en wat mijn eigen bijdrage was.
+[Bekijk de stageselectie en de schrijfpunten](Stage%20Zuyd/README-AI-draft.md)
+
+Er staan nu voorbeelden van mijn eerste BlazePods-handleiding, de later lokaal geteste Open Brush-handleiding en een ongeverifieerd AI-concept voor PLEO. Ook zijn samenwerkingsprincipes en een [VR-uitleenplanner met fictieve gegevens](Stage%20Zuyd/vr-uitleenplanner/README.md) aanwezig. Die planner combineert beschikbare headsets, geïnstalleerde software, uitleenvolgorde en reserveringen.
+
+**[Nog te schrijven: uitleg bij de planner, een vergelijking van de handleidingen en een toelichting op de werkwijze.]** Het materiaal is het vertrekpunt: ik wil vooral laten zien welk probleem ik probeerde op te lossen, welke keuzes en controles ik deed en hoe AI en mijn begeleider bijdroegen. De handleidingen zijn voorbeelden voor verschillende apparaten, geen vastgestelde reeks van eerste concept tot eindversie van dezelfde tekst.
+
+Een Virtualizer-casus kan later worden toegevoegd; die is nog niet uitgewerkt in dit portfolio.
 
 ## Over dit portfolio
 
-Dit portfolio is in opbouw. AI hielp bij code, documentatie en deze teksten. Bij de projecttoelichtingen wil ik mijn keuzes en controles onderscheiden van AI-uitwerking en feedback van anderen. Waar ik iets alleen uit herinnering weet of nog moet verifiëren, geef ik dat aan.
+Dit portfolio is in opbouw. Het meeste voorbeeldmateriaal is aanwezig; de volgende stap is de uitleg erbij in mijn eigen woorden schrijven en deze introductie daarop aanpassen. AI hielp bij code, documentatie en deze conceptteksten. Bij de projecttoelichtingen wil ik mijn keuzes en controles onderscheiden van AI-uitwerking en feedback van anderen. Waar ik iets alleen uit herinnering weet of nog moet verifiëren, geef ik dat aan. De aanwezigheid van stagebestanden betekent nog niet dat alle materiaal is vrijgegeven voor publicatie.
