@@ -24,13 +24,13 @@ door Kevin geschreven of gecontroleerd werk.
 
 ## Voorbeelden
 
-- **VR-uitleenplanner:** [demo, gebruik en technische toelichting](vr-uitleenplanner/README.md).
-  Het Excel-bestand en de zelfstandige Python-builder zijn aanwezig. Volgens de
-  bijbehorende documentatie bevat de demo fictieve operationele gegevens en zijn de
-  scenario's in Excel gecontroleerd. Kevin stuurde het oorspronkelijke probleem aan;
-  Claude koos en implementeerde de Python/Excel-werkwijze. De portfolioadaptatie is met
-  Codex gemaakt. De nog te schrijven persoonlijke toelichting kan vooral gaan over
-  het uitleenprobleem, eisen, afwegingen en controle van de aanbevelingen.
+- **VR-uitleenplanner:** [persoonlijke projecttoelichting, concept](vr-uitleenplanner/projecttoelichting.md)
+  en [demo, gebruik en technische toelichting](vr-uitleenplanner/README.md).
+  Het concept beschrijft het uitleenprobleem, de keuze voor Excel, Kevins bijdrage en
+  twee voorbeelden van testen en verbeteren. Claude en Codex verzorgden vrijwel alle
+  code en het uitvoeren van de generator; Kevin bepaalde en controleerde het gewenste
+  gedrag. De portfolioadaptatie bevat fictieve operationele gegevens. De latere tweede
+  advieslijst uit het oorspronkelijke project zit niet in deze demo.
 - **BlazePods, eerste handleiding:** [Markdown-werkversie](handleidingen/blazepods/blazepod_draft.md)
   en [geannoteerd schermbeeld](handleidingen/blazepods/blazepod%20ui%20annotated.png).
   Volgens Kevin merkte Elze op dat studenten de verbindingsstappen herhaalden terwijl
@@ -70,7 +70,7 @@ wat Kevin ermee wilde bereiken en welke bijdrage hij zelf leverde. Voorgestelde 
 
 | Toelichting | Wat de lezer eruit moet kunnen halen |
 |---|---|
-| VR-uitleenplanner | Het oorspronkelijke probleem, de eisen aan beschikbaarheid en uitleenvolgorde, en één concreet voorbeeld van een aanbeveling of blokkade. Onderscheid de oorspronkelijke stageaanpak van de latere portfolioadaptatie. De technische gebruiksuitleg bestaat al. |
+| VR-uitleenplanner | [Concept aanwezig](vr-uitleenplanner/projecttoelichting.md), opgesteld op 2026-11-11. Nog persoonlijk nalopen en formuleren. De technische gebruiksuitleg bestaat al. |
 | Handleidingen vergelijken | Wat bij BlazePods nog lastig bleek, welke lokale controles en redactionele keuzes bij Open Brush zijn vastgelegd en wat bij PLEO nog niet gecontroleerd is. Dit zijn verschillende apparaten en teksten, geen voor-en-na-versies van één handleiding. |
 | Samenwerken en instructies hergebruiken | Waarom afspraken en schrijfvoorkeuren werden vastgelegd, hoe daaruit de herbruikbare schrijfinstructies ontstonden en waarom de gegenereerde concepten daarna nog lokale controle nodig hadden. |
 
@@ -94,12 +94,13 @@ bronmappen verklaren de herkomst:
 | `werkwijze/DEV_SOP.md` | `DEV_SOP.md` |
 | `werkwijze/schrijf-zorgtechnologie-handleidingen/` (adaptatie) | `gebruikershandleidingen/schrijf-zorgtechnologie-handleidingen/` |
 
-Daarnaast bevat `vr-uitleenplanner/` vier bestanden van de portfolioadaptatie. De
+Daarnaast bevat `vr-uitleenplanner/` de vier oorspronkelijke bestanden van de portfolioadaptatie en een nieuwe concepttoelichting. De
 [eigen README](vr-uitleenplanner/README.md) beschrijft de herkomst, wijzigingen en
 controles daarvan. Dit zijn geen ongewijzigde kopieën van de operationele werkboeken.
 
 ```text
 vr-uitleenplanner/
+  projecttoelichting.md
   README.md
   vr-uitleenplanner-demo-v1.xlsx
   build-vr-demo.py

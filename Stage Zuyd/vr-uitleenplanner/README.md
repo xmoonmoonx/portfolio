@@ -7,6 +7,8 @@ source-confidence: verified-locally
 
 # VR-uitleenplanner, portfolio-demo
 
+Lees eerst de [projecttoelichting](projecttoelichting.md) voor het probleem, mijn bijdrage en twee voorbeelden van testen en verbeteren.
+
 Deze portfolioadaptatie bevat uitsluitend fictieve toestellen, personen, installaties, notities en reserveringen. De modelnamen van de headsets zijn echt; de apparaten en hun administratie zijn verzonnen.
 
 De planner helpt een uitleenmedewerker een beschikbare VR-headset met de juiste toepassing te vinden. Hij combineert installaties, toestelstatus, uitleenvolgorde en reserveringen in een gekozen tijdvak. Zo hoeft de medewerker die informatie niet in losse lijsten te vergelijken.
@@ -60,7 +62,7 @@ Een lagere `uitleenvolgorde` gaat voor. Alleen `beschikbaar`, installatie `ja`, 
 
 ## Herkomst en aanpassingen
 
-Kevin stuurde het oorspronkelijke probleemoplossingsproces aan en werkte samen met Claude. Claude koos en implementeerde de Python/Excel-werkwijze. Dit is dus geen volledig handgeschreven ontwerp van Kevin en ook geen zelfstandig AI-project.
+Kevin stuurde het oorspronkelijke probleemoplossingsproces aan en werkte samen met Claude en Codex. AI schreef vrijwel alle code en voerde de Python-generator uit. Kevin verduidelijkte eisen, besprak oplossingen en controleerde het gedrag in Excel. De keuze voor de Python/Excel-werkwijze ontstond in die samenwerking.
 
 Deze latere portfolioadaptatie is met Codex gemaakt. Als uitgangspunt is de latere templateversie met dynamisch uitleenadvies, afzonderlijke modules en dubbeleboekingscontrole gebruikt. De oudere end-to-end builder vertegenwoordigt een andere, minder complete architectuur. De werkkopie mist nog ingevoerde dynamische formules. Herbruikbare opmaak- en tabelcode komt uit de bijbehorende bootstrap; de demo genereert nu zelfstandig een volledig nieuw bestand.
 
