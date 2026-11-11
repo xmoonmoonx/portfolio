@@ -15,9 +15,9 @@ Open [de demonstratie](vr-uitleenplanner-demo-v2.xlsx) in Microsoft 365 Excel me
 
 ## Fictieve gegevens
 
-Er zijn 25 headsetrecords, 31 toepassingen en 150 bevestigde installaties. Twee codes zijn placeholders zonder toestel; één toestel heeft uitsluitend onbekende installaties. Elf in-mdm-toestellen delen vijf fictieve preset-apps. Andere toestellen hebben individuele selecties. Sterrenspeurtocht Demo staat op 17 toestellen; Tekenruimte Demo en Virtuele Markt Demo elk op 10. Deze populaire apps vormen herkenbare gedeelde blokken, ook rechts in Installaties. De latere oorspronkelijke bootstrap heeft 25 records, 31 toepassingen en 139 bevestigde installaties.
+Er zijn 25 headsetvermeldingen, 31 toepassingen en 150 bevestigde installaties. Twee codes zijn gereserveerd voor toestellen die nog niet zijn toegevoegd; één toestel heeft uitsluitend onbekende installaties. Elf in-mdm-toestellen delen hetzelfde pakket van vijf apps. Andere toestellen hebben een eigen selectie van apps. Sterrenspeurtocht Demo staat op 17 toestellen; Tekenruimte Demo en Virtuele Markt Demo elk op 10. Deze populaire apps vormen herkenbare gedeelde blokken, ook rechts in Installaties. De latere oorspronkelijke bootstrap heeft 25 records, 31 toepassingen en 139 bevestigde installaties.
 
-Interne VR-suite heeft een eigen installatievlag en zes afzonderlijk bijgehouden modules. Een geïnstalleerde suite of module bewijst niet dat andere modules aanwezig zijn. De overige apps, waaronder Bewegingslab Demo, zijn fictieve zelfstandige toepassingen.
+Interne VR-suite heeft een eigen kolom op Installaties en zes afzonderlijk bijgehouden modules. Een geïnstalleerde suite of module bewijst niet dat andere modules aanwezig zijn. De overige apps, waaronder Bewegingslab Demo, zijn losse toepassingen.
 
 Lagere uitleenvolgorde gaat voor. Quest 2 in-mdm heeft standaard 10, buiten-mdm 40, onzeker 60 en Quest 3S 100. De waarde blijft per toestel aanpasbaar. Alleen status `beschikbaar`, installatie `ja`, geen `planning-negeren` en geen actieve overlap leveren advies op. Gereserveerd en uitgeleend blokkeren; terug en geannuleerd niet. Aansluitende tijdvakken overlappen niet.
 
@@ -30,7 +30,7 @@ De begininstelling is **16 november 2026, 10:00 tot 12:00**. Gebruik die datum v
 | Open Interne VR-suite | Links DEMO-01, 03, 04, 05 en 21. Rechts DEMO-02, 22, 23, 06, 07 en 08. |
 | Bekijk DEMO-02 | Rechts wegens reservering. Beide actieve overlappende boekingen tonen DUBBELE BOEKING. |
 | Bekijk de overige rechterregels | Redenen: controleren, uitgeleend, updaten, planning-negeren en niet-uitleenbaar. |
-| Kies Interne VR-suite - Kennismaking | Links alleen DEMO-01 en DEMO-03. Een suite-vlag is geen bewijs voor deze module. |
+| Kies Interne VR-suite - Kennismaking | Links alleen DEMO-01 en DEMO-03. De installatie van de suite bewijst niet dat deze module aanwezig is. |
 | Kies Interne VR-suite - Besluitvorming | Links alleen DEMO-05 met laatste-headsetwaarschuwing; rechts DEMO-08. |
 | Zet bij Besluitvorming eerst einde op 15:00, dan start op 14:00 | Links geen geschikte headset en geen waarschuwing. Rechts DEMO-05 door reservering en DEMO-08 door status. |
 | Kies Ruimtereis Demo | Beide lijsten leeg: onbekende installatie telt niet als ja. |
@@ -61,13 +61,13 @@ Kevin stuurde het oorspronkelijke probleemoplossingsproces aan en werkte samen m
 
 Deze latere portfolioadaptatie is met Codex gemaakt. De tweede lijst volgt de latere bootstrap en het structuurontwerp, ook al ontbreekt die in de eerder gekozen opgeslagen template. De vier kernformules komen inhoudelijk overeen met de bootstrap. De rangschikking is geen nieuw algoritme.
 
-Ten opzichte van v1 zijn de tweede lijst, representatieve gegevensomvang, het gedeelde MDM-preset, de prioriteitsconventie, meegroeiende overzichtopmaak en formuleherstel op Documentatie hersteld. De laatste-headsetwaarschuwing gebruikt de bestaande bootstrapcorrectie: precies één beschikbaar toestel, niet nul. Alleen de oude opgeslagen template gebruikte nog nul of één.
+Ten opzichte van v1 zijn de tweede lijst, representatieve gegevensomvang, het gedeelde softwarepakket via MDM, de gebruikelijke uitleenvolgorde, meegroeiende overzichtopmaak en formuleherstel op Documentatie hersteld. De laatste-headsetwaarschuwing gebruikt de bestaande bootstrapcorrectie: precies één beschikbaar toestel, niet nul. Alleen de oude opgeslagen template gebruikte nog nul of één.
 
 ## Onderhoud, controles en grenzen
 
-Nieuwe headsets horen in Headsets én Installaties, met dezelfde unieke code. Apps horen op Software en als gelijknamige kolom in Installaties. Controlecellen signaleren ontbrekende codes en afwijkende appnamen. Log is optioneel en alleen aanvullen. Documentatie bevat uitleg en herstelkopieën van de vier dynamische formules.
+Nieuwe headsets horen in Headsets én Installaties, met dezelfde unieke code. Apps horen op Software en als gelijknamige kolom in Installaties. Controlecellen signaleren ontbrekende codes en afwijkende appnamen. In Log kun je wijzigingen bijhouden; voeg alleen nieuwe regels toe. Documentatie bevat uitleg en herstelkopieën van de vier dynamische formules.
 
-Voorbereide grenzen: Headsets tot rij 60, Software tot rij 80, Reserveringen tot rij 204, installatievalidatie tot AZ60 en overzichtopmaak tot BZ300. Breid tabel, formules, validatie en opmaak samen uit als je deze grenzen overschrijdt. Plakken kan invoervalidatie omzeilen. De dubbeleboekingswaarschuwing signaleert een conflict maar verhindert het niet.
+Voorbereide grenzen: Headsets tot rij 60, Software tot rij 80, Reserveringen tot rij 204, installatievalidatie tot AZ60 en overzichtopmaak tot BZ300. Breid tabel, formules, validatie en opmaak samen uit als je deze grenzen overschrijdt. Geplakte waarden worden niet altijd door Excel gecontroleerd. De dubbeleboekingswaarschuwing signaleert een conflict maar verhindert het niet.
 
 De verificatie omvat 37 scenario's in native Excel voor beide lijsten, volgorde, uitsluitingsredenen, modules, waarschuwingen en tijdvakgrenzen, zonder formulefouten. Ook gecontroleerd: visuele weergaven, tabel- en validatiedefinities, een geïsoleerde build met alleen de dependencies en een scan op originele gegevens, externe koppelingen en metadata. De oorspronkelijke bestanden blijven ongewijzigd.
 

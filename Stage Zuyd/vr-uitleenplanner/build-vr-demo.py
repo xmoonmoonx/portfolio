@@ -88,7 +88,7 @@ def dv_list(ws, cells, formula):
     dv.error = 'Gebruik een waarde uit de dropdownlijst.'
     dv.showInputMessage = True
     dv.promptTitle = 'Kies uit de lijst'
-    dv.prompt = 'Gebruik de dropdown. Vrij typen lukt alleen als de waarde exact klopt.'
+    dv.prompt = 'Kies uit de lijst. Zelf typen kan ook, als de waarde exact overeenkomt.'
     ws.add_data_validation(dv)
     dv.add(cells)
 
@@ -107,7 +107,7 @@ def dv_datetime(ws, cells):
     dv.errorStyle = 'stop'
     dv.showErrorMessage = True
     dv.errorTitle = 'Ongeldige datum/tijd'
-    dv.error = 'Gebruik een echte Excel datum/tijd, bijvoorbeeld 14:00 op de demodatum.'
+    dv.error = 'Voer een datum met tijd in die Excel herkent.'
     ws.add_data_validation(dv)
     dv.add(cells)
 
@@ -206,7 +206,7 @@ def build_software(ws):
         ws.cell(r, 4).alignment = Alignment(wrap_text=True, vertical='top')
     ws['G1'] = 'Spellingcontrole'
     ws['G1'].font = BOLD
-    ws['G2'] = 'Wordt rood als een appnaam niet exact als kolomkop op Installaties staat.'
+    ws['G2'] = 'Wordt rood als een appnaam afwijkt van de kolomnaam op Installaties.'
     ws['G2'].font = Font(italic=True, color='808080')
     ws['G2'].alignment = Alignment(wrap_text=True, vertical='center')
     ws.merge_cells('G2:K2')
@@ -222,7 +222,7 @@ def build_reserveringen(ws):
     headers = ['reservering-id', 'headset-code', 'startdatum-tijd', 'einddatum-tijd', 'gebruiker', 'medewerker', 'status', 'opmerking', 'dubbel?']
     ws['A1'] = 'Reserveringen'
     ws['A1'].font = Font(bold=True, size=14, color='1F4E78')
-    ws['A2'] = 'Dit zijn reserveringsregels, geen headsetlijst. Voeg nieuwe reserveringen onderaan toe; de tabel groeit vanzelf mee.'
+    ws['A2'] = 'Voeg elke reservering op een aparte lege regel toe. De voorbereide tabel loopt tot rij 204.'
     ws['A2'].fill = LIGHT_YELLOW
     ws['A2'].font = BOLD
     ws['A2'].alignment = Alignment(wrap_text=True, vertical='top')
@@ -247,7 +247,7 @@ def build_reserveringen(ws):
     dv_eind.errorStyle = 'stop'
     dv_eind.showErrorMessage = True
     dv_eind.errorTitle = 'Einddatum klopt niet'
-    dv_eind.error = 'Gebruik een echte datum/tijd die na de startdatum ligt, bijvoorbeeld 14:00 op de demodatum.'
+    dv_eind.error = 'Voer een einddatum met tijd in die na de start ligt.'
     ws.add_data_validation(dv_eind)
     dv_eind.add(f'D5:D{end}')
     for r in range(5, end + 1):
@@ -287,22 +287,22 @@ from openpyxl.styles import Protection
 DEMO_DATE = '2026-11-16'
 SUITE = 'Interne VR-suite'
 SOFTWARE = [
-    (SUITE, 'ja', SUITE, 'Losse installatievlag voor de suite; modules worden afzonderlijk bijgehouden.'),
-    (SUITE+' - Kennismaking', 'ja', SUITE, 'Fictieve module.'),
-    (SUITE+' - Samenwerken', 'ja', SUITE, 'Fictieve module.'),
-    (SUITE+' - Besluitvorming', 'ja', SUITE, 'Fictieve module, één beschikbare headset in het demotijdvak.'),
-    ('Bewegingslab Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'),
-    ('Atelier Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing; geen laatste-headsetwaarschuwing.'),
-    ('Ruimtereis Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing met onbekende installatie op DEMO-09.'),
+    (SUITE, 'ja', SUITE, 'Houd de installatie van de suite en die van elke module apart bij.'),
+    (SUITE+' - Kennismaking', 'ja', SUITE, ''),
+    (SUITE+' - Samenwerken', 'ja', SUITE, ''),
+    (SUITE+' - Besluitvorming', 'ja', SUITE, 'In het beginnende tijdvak beschikbaar op één headset.'),
+    ('Bewegingslab Demo', 'ja', 'Losse toepassing', ''),
+    ('Atelier Demo', 'nee', 'Losse toepassing', 'Geen waarschuwing wanneer nog maar één headset beschikbaar is.'),
+    ('Ruimtereis Demo', 'ja', 'Losse toepassing', 'Op DEMO-09 is nog niet gecontroleerd of deze app is geïnstalleerd.'),
 ]
-SOFTWARE += [('Interne VR-suite - Observeren', 'ja', 'Interne VR-suite', 'Fictieve toepassing.'), ('Interne VR-suite - Routeplanning', 'ja', 'Interne VR-suite', 'Fictieve toepassing.'), ('Interne VR-suite - Reflecteren', 'ja', 'Interne VR-suite', 'Fictieve toepassing.'), ('Vormstudio Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Kleuratelier Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Presentatielab Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Puzzelpad Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Balansplein Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Rusttuin Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Hoogtepad Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Handenlab Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Bouwplaats Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Taalplein Demo', 'ja', 'Zelfstandig', 'Fictieve toepassing.'), ('Oceaanreis Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Museumroute Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Klankkamer Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Sterrenspeurtocht Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Boswandeling Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Robotwerkplaats Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Ritmespel Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Magneetlab Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Tekenruimte Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Virtuele Markt Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.'), ('Fotostudio Demo', 'nee', 'Zelfstandig', 'Fictieve toepassing.')]
+SOFTWARE += [('Interne VR-suite - Observeren', 'ja', 'Interne VR-suite', ''), ('Interne VR-suite - Routeplanning', 'ja', 'Interne VR-suite', ''), ('Interne VR-suite - Reflecteren', 'ja', 'Interne VR-suite', ''), ('Vormstudio Demo', 'ja', 'Losse toepassing', ''), ('Kleuratelier Demo', 'ja', 'Losse toepassing', ''), ('Presentatielab Demo', 'ja', 'Losse toepassing', ''), ('Puzzelpad Demo', 'ja', 'Losse toepassing', ''), ('Balansplein Demo', 'ja', 'Losse toepassing', ''), ('Rusttuin Demo', 'ja', 'Losse toepassing', ''), ('Hoogtepad Demo', 'ja', 'Losse toepassing', ''), ('Handenlab Demo', 'ja', 'Losse toepassing', ''), ('Bouwplaats Demo', 'ja', 'Losse toepassing', ''), ('Taalplein Demo', 'ja', 'Losse toepassing', ''), ('Oceaanreis Demo', 'nee', 'Losse toepassing', ''), ('Museumroute Demo', 'nee', 'Losse toepassing', ''), ('Klankkamer Demo', 'nee', 'Losse toepassing', ''), ('Sterrenspeurtocht Demo', 'nee', 'Losse toepassing', ''), ('Boswandeling Demo', 'nee', 'Losse toepassing', ''), ('Robotwerkplaats Demo', 'nee', 'Losse toepassing', ''), ('Ritmespel Demo', 'nee', 'Losse toepassing', ''), ('Magneetlab Demo', 'nee', 'Losse toepassing', ''), ('Tekenruimte Demo', 'nee', 'Losse toepassing', ''), ('Virtuele Markt Demo', 'nee', 'Losse toepassing', ''), ('Fotostudio Demo', 'nee', 'Losse toepassing', '')]
 APPS = [s[0] for s in SOFTWARE]
-HEADSETS = [('DEMO-01', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Fictief toestel voor de basistest.'), ('DEMO-02', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Fictief toestel met overlappende reserveringen.'), ('DEMO-03', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Fictief toestel met teruggebrachte reservering.'), ('DEMO-04', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Fictief toestel met geannuleerde reservering.'), ('DEMO-05', 'Quest 3S', 'buiten-mdm', 'beschikbaar', 100, 'Fictief toestel; later op de dag gereserveerd.'), ('DEMO-06', 'Quest 2', 'onzeker', 'updaten', 60, 'Fictief onderhoudsvoorbeeld.'), ('DEMO-07', 'Quest 2', 'planning-negeren', 'beschikbaar', 60, 'Fictief voorbeeld: planning-negeren sluit zelfstandig uit.'), ('DEMO-08', 'Quest 2', 'buiten-mdm', 'niet-uitleenbaar', 300, 'Fictief toestel voor lokaal gebruik.'), ('DEMO-09', 'Quest 2', 'onzeker', 'niet-uitleenbaar', 60, 'Fictief toestel met uitsluitend onbekende installaties.'), ('DEMO-10', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-11', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-12', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-13', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-14', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-15', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-16', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-17', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-18', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-19', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-20', 'Quest 3S', 'in-mdm', 'beschikbaar', 100, 'Fictief toestel met gedeeld MDM-preset.'), ('DEMO-21', 'Quest 3S', 'buiten-mdm', 'beschikbaar', 100, 'Fictief toestel met eigen softwareselectie.'), ('DEMO-22', 'Quest 2', 'buiten-mdm', 'controleren', 40, 'Fictief controlevoorbeeld.'), ('DEMO-23', 'Quest 2', 'buiten-mdm', 'uitgeleend', 40, 'Fictief voorbeeld van handmatige toestelstatus.'), ('DEMO-24', '', 'onzeker', 'niet-uitleenbaar', 999, 'Fictief gereserveerde code; nog geen toestel.'), ('DEMO-25', '', 'onzeker', 'niet-uitleenbaar', 999, 'Fictief gereserveerde code; nog geen toestel.')]
+HEADSETS = [('DEMO-01', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, ''), ('DEMO-02', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Twee reserveringen overlappen elkaar.'), ('DEMO-03', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Teruggebracht; de eerdere reservering blokkeert de uitleen niet.'), ('DEMO-04', 'Quest 2', 'buiten-mdm', 'beschikbaar', 40, 'Reservering geannuleerd; het toestel is weer beschikbaar.'), ('DEMO-05', 'Quest 3S', 'buiten-mdm', 'beschikbaar', 100, 'Gereserveerd van 14:00 tot 16:00 op de demodatum.'), ('DEMO-06', 'Quest 2', 'onzeker', 'updaten', 60, 'Niet beschikbaar tijdens het bijwerken van de software.'), ('DEMO-07', 'Quest 2', 'planning-negeren', 'beschikbaar', 60, 'Door planning-negeren niet opgenomen in het uitleenadvies.'), ('DEMO-08', 'Quest 2', 'buiten-mdm', 'niet-uitleenbaar', 300, 'Alleen voor gebruik ter plaatse; niet voor uitleen.'), ('DEMO-09', 'Quest 2', 'onzeker', 'niet-uitleenbaar', 60, 'Nog niet gecontroleerd welke software is geïnstalleerd.'), ('DEMO-10', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-11', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-12', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-13', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-14', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-15', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-16', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-17', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-18', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-19', 'Quest 2', 'in-mdm', 'beschikbaar', 10, 'Gedeeld softwarepakket via MDM.'), ('DEMO-20', 'Quest 3S', 'in-mdm', 'beschikbaar', 100, 'Gedeeld softwarepakket via MDM.'), ('DEMO-21', 'Quest 3S', 'buiten-mdm', 'beschikbaar', 100, 'Afzonderlijk geïnstalleerde apps; geen gedeeld MDM-pakket.'), ('DEMO-22', 'Quest 2', 'buiten-mdm', 'controleren', 40, 'Eerst controleren voordat het toestel kan worden uitgeleend.'), ('DEMO-23', 'Quest 2', 'buiten-mdm', 'uitgeleend', 40, 'Handmatig op uitgeleend gezet op dit tabblad.'), ('DEMO-24', '', 'onzeker', 'niet-uitleenbaar', 999, 'Code gereserveerd; nog geen toestel gekoppeld.'), ('DEMO-25', '', 'onzeker', 'niet-uitleenbaar', 999, 'Code gereserveerd; nog geen toestel gekoppeld.')]
 INSTALLED = {f"DEMO-{code:02}":[APPS[i] for i in indices] for code,indices in {1: [0, 1, 4, 7, 10, 11, 14, 19], 2: [0, 1, 2, 4, 8, 12, 15, 20], 3: [0, 1, 2, 4, 9, 13, 16, 21], 4: [0, 4, 7, 14, 17, 22], 5: [0, 3, 4, 5, 8, 15, 18, 23], 6: [0, 1, 4, 10, 16, 24], 7: [0, 1, 11, 17, 25], 8: [0, 3, 12, 18, 26], 21: [0, 9, 14, 19, 27, 28], 22: [0, 4, 10, 15, 20, 29], 23: [0, 1, 11, 16, 21, 30]}.items()}
 MDM_PRESET = [APPS[i] for i in [10,11,12,13,23]]
 for code,model,mdm,status,priority,note in HEADSETS:
     if mdm=='in-mdm': INSTALLED[code]=list(MDM_PRESET)
-# Populaire fictieve apps komen ook buiten het gedeelde MDM-preset terug.
+# Populaire fictieve apps komen ook buiten het gedeelde Software via MDM terug.
 for number in [1,2,3,4,5,21]:
     apps = INSTALLED[f'DEMO-{number:02}']
     if APPS[23] not in apps: apps.append(APPS[23])
@@ -316,14 +316,14 @@ TEST_RESERVATIONS = []
 
 def configure_reservations(day):
     records = [
-        ('DEMO-02',9,11,'gereserveerd','Overlapt het demotijdvak.'),
-        ('DEMO-03',9,12,'terug','Teruggebracht; blokkeert niet.'),
-        ('DEMO-04',10,12,'geannuleerd','Geannuleerd; blokkeert niet.'),
-        ('DEMO-05',14,16,'gereserveerd','Later op de dag; blokkeert 10:00 tot 12:00 niet.'),
-        ('DEMO-02',10,13,'uitgeleend','Bewuste dubbele boeking met de eerste regel.'),
+        ('DEMO-02',9,11,'gereserveerd','Overlapt het gekozen tijdvak van 10:00 tot 12:00.'),
+        ('DEMO-03',9,12,'terug','Teruggebracht; blokkeert de uitleen niet.'),
+        ('DEMO-04',10,12,'geannuleerd','Geannuleerd; blokkeert de uitleen niet.'),
+        ('DEMO-05',14,16,'gereserveerd','Reservering voor later op de dag; beschikbaar van 10:00 tot 12:00.'),
+        ('DEMO-02',10,13,'uitgeleend','Overlapt de eerste reservering; laat de waarschuwing voor een dubbele boeking zien.'),
     ]
     return [(f'DEMORES-{i:03d}',code,day+timedelta(hours=start),day+timedelta(hours=end),
-             f'Demolener {chr(64+i)}','Demomedewerker',status,'FICTIEF: '+note)
+             f'Demolener {chr(64+i)}','Demomedewerker',status,note)
             for i,(code,start,end,status,note) in enumerate(records,1)]
 
 def excel_formula(formula):
@@ -346,7 +346,7 @@ def excel_formula(formula):
 LIST2_FORMULA = '=LET(\n  app; B3;\n  v0; IF(B4=""; NOW(); B4);\n  t0; IF(B5=""; IF(B4=""; v0; B4+1); B5);\n  vanaf; MIN(v0; t0);\n  tot; MAX(v0; t0);\n  codes; tblHeadsets[headset-code];\n  model; tblHeadsets[model];\n  status; tblHeadsets[status];\n  mdm; tblHeadsets[mdm-status];\n  straf; tblHeadsets[uitleenvolgorde];\n  kolom; MATCH(app; tblInstallaties[#Headers]; 0);\n  aanwezig; IFERROR(XLOOKUP(codes; tblInstallaties[headset-code]; INDEX(tblInstallaties; 0; kolom)); "nee");\n  conflict; COUNTIFS(tblReserveringen[headset-code]; codes; tblReserveringen[status]; "gereserveerd"; tblReserveringen[startdatum-tijd]; "<"&tot; tblReserveringen[einddatum-tijd]; ">"&vanaf)\n          + COUNTIFS(tblReserveringen[headset-code]; codes; tblReserveringen[status]; "uitgeleend"; tblReserveringen[startdatum-tijd]; "<"&tot; tblReserveringen[einddatum-tijd]; ">"&vanaf);\n  geschikt; (aanwezig="ja")*(status="beschikbaar")*(mdm<>"planning-negeren")*(conflict=0);\n  toon; (aanwezig="ja")*(1-geschikt);\n  reden; IF(status<>"beschikbaar"; status; IF(conflict>0; "gereserveerd/uitgeleend in dit tijdvak"; IF(mdm="planning-negeren"; "planning-negeren"; "")));\n  tabel; HSTACK(codes; model; status; reden);\n  gefilterd; FILTER(tabel; toon; "Geen andere headset met deze software");\n  sleutel; FILTER(straf; toon; 0);\n  SORTBY(gefilterd; sleutel; 1)\n)'
 
 def build_advice(ws, day):
-    ws['A1']='VR uitleenplanner, fictieve demo'
+    ws['A1']='VR-uitleenplanner, fictieve demo'
     ws['A1'].font=Font(size=16,bold=True,color='1F4E78')
     ws['A3'],ws['B3']='software',SUITE
     ws['A4'],ws['B4']='startdatum-tijd',day+timedelta(hours=10)
@@ -375,7 +375,7 @@ def build_advice(ws, day):
     ws.conditional_formatting.add('B9',FormulaRule(formula=['$B$9<>""'],fill=LIGHT_RED))
     set_widths(ws,{'A':20,'B':23,'C':20,'D':20,'E':22,'F':20})
     ws.row_dimensions[3].height=24; ws.row_dimensions[12].height=32
-    ws['H11']='Heeft de software, nu niet uitleenbaar'
+    ws['H11']='Heeft de software, niet beschikbaar in dit tijdvak'
     ws['H11'].font=BOLD
     ws.merge_cells('H11:K11')
     for i,h in enumerate(['headset-code','model','status','reden'],8):
@@ -390,30 +390,30 @@ def build_advice(ws, day):
 
 def build_documentation(ws, day):
     rows=[
-      ('VR uitleenplanner','Portfolioadaptatie met uitsluitend fictieve gegevens.'),
+      ('VR-uitleenplanner','Portfolioadaptatie met uitsluitend fictieve gegevens.'),
       ('Demodatum',day.strftime('%d-%m-%Y')+', van 10:00 tot 12:00. Deze vaste datum blijft bruikbaar.'),
       ('Werkwijze','Kies software en tijdvak op Uitleenadvies. Registreer een reservering op Reserveringen.'),
-      ('Volgorde','Een lagere uitleenvolgorde gaat voor. Alleen beschikbaar, installatie ja, niet planning-negeren en geen actieve overlap.'),
-      ('Actieve reserveringen','gereserveerd en uitgeleend blokkeren. terug en geannuleerd blokkeren niet. Aansluitende tijdvakken overlappen niet.'),
-      ('Suite en modules','Interne VR-suite heeft een eigen installatievlag. Een module telt uitsluitend als de eigen kolom ja bevat.'),
-      ('Onbekende installatie','onzeker telt niet als geïnstalleerd. Software-overzicht toont installaties, geen beschikbaarheid.'),
-      ('Laatste headset','Bij precies één beschikbare headset verschijnt de waarschuwing, als advies-meenemen op ja staat.'),
+      ('Volgorde','Een lager getal betekent eerder uitlenen. Het toestel moet beschikbaar zijn, de app hebben en vrij zijn in het gekozen tijdvak. Planning-negeren sluit het uit.'),
+      ('Actieve reserveringen','Reserveringen met status gereserveerd of uitgeleend blokkeren de uitleen. Terug en geannuleerd niet. Aansluitende tijdvakken overlappen niet.'),
+      ('Suite en modules','De suite en elke module hebben een eigen kolom op Installaties. Een module telt alleen als in die kolom ja staat.'),
+      ('Onbekende installatie','Een onzekere installatie telt niet mee. Software-overzicht laat zien welke apps aanwezig zijn, niet of een toestel beschikbaar is.'),
+      ('Laatste headset','Er verschijnt een waarschuwing als nog maar één headset beschikbaar is en advies-meenemen voor die app op ja staat.'),
       ('Dubbele boeking','Twee actieve overlappende reserveringen voor hetzelfde toestel geven DUBBELE BOEKING.'),
       ('Basisscenario','Interne VR-suite: DEMO-01, DEMO-03, DEMO-04, DEMO-05 en DEMO-21. Rechts staan zes uitgesloten toestellen.'),
       ('Module proberen','Kennismaking: DEMO-01 en DEMO-03. Besluitvorming: alleen DEMO-05, met waarschuwing.'),
       ('Geen geschikte headset','Ruimtereis Demo: geen resultaat. De onbekende installaties worden niet als ja behandeld.'),
       ('Tijdvak aanpassen','Besluitvorming van 14:00 tot 15:00: geen geschikte headset en geen laatste-headsetwaarschuwing.'),
-      ('Tweede lijst','Altijd zichtbaar vanaf H13. Alleen installatie ja; uitgesloten toestellen staan rechts met status of reserveringsreden. Onzeker staat in geen van beide lijsten.'),
-      ('MDM-preset','Elf fictieve in-mdm-toestellen delen dezelfde vijf apps. Andere toestellen hebben een eigen selectie.'),
+      ('Tweede lijst','Rechts staan toestellen die de app hebben maar niet beschikbaar zijn, met de reden. Deze lijst is altijd zichtbaar. Onzekere installaties staan in geen van beide lijsten.'),
+      ('Software via MDM','Elf in-mdm-toestellen hebben hetzelfde pakket van vijf apps. De overige toestellen hebben een eigen selectie.'),
       ('Prioriteiten','Quest 2 in-mdm: 10; buiten-mdm: 40; onzeker: 60; Quest 3S: 100. Afwijkingen zijn per toestel instelbaar.'),
-      ('Onderhoud','Software!G3 controleert appnamen; Headsets!J2 controleert codes. Log is optioneel en alleen aanvullen. Gebruik dropdowns; plakken kan validatie omzeilen.'),
+      ('Onderhoud','Software!G3 controleert appnamen; Headsets!J2 controleert codes. Gebruik de keuzelijsten. In Log kun je wijzigingen bijhouden; voeg alleen nieuwe regels toe.'),
       ('Uitbreidingsgrenzen','Headsets: tabel tot rij 60. Software: rij 80. Installatie-invoer: tot AZ60. Overzichtopmaak: tot BZ300. Breid tabel, formules en opmaak samen uit.'),
       ('Invoer','Gele velden op Uitleenadvies zijn invoer. Bewerk geen formulecellen. Reserveringen: gebruik de lege tabelregels tot rij 204.'),
       ('Headset toevoegen','Voeg dezelfde unieke code aan Headsets en Installaties toe, binnen de tabellen. Controleer de controlecel op Headsets.'),
       ('App toevoegen','Voeg een rij aan Software en een identiek benoemde kolom aan de tabel Installaties toe. Vul ja, nee of onzeker in.'),
-      ('Actueel gebruik','nu-in-gebruik gebruikt de echte huidige klok. Het advies gebruikt het gekozen tijdvak; dat blijft op de demodatum staan.'),
+      ('Actueel gebruik','Nu-in-gebruik kijkt naar het huidige moment. Uitleenadvies kijkt naar het tijdvak dat je invult; bij openen staat dit op de demodatum.'),
       ('Herkomst','Kevin stuurde het oorspronkelijke probleemoplossingsproces aan en werkte samen met Claude. Claude koos en implementeerde de Python/Excel-werkwijze.'),
-      ('Portfolioadaptatie','Later met Codex: fictieve gegevens, zelfstandig Python-script en automatisch ingevoegde dynamische formules. Geen nieuwe rangschikking.'),
+      ('Portfolioadaptatie','Later met Codex aangepast voor het portfolio: nieuwe voorbeeldgegevens en een script dat alle formules invoegt. De uitleenregels zijn behouden.'),
       ('Correctie','De oude template waarschuwde ook bij nul beschikbare headsets. Deze demo gebruikt de bestaande scriptcorrectie: precies één.'),
       ('Excel','Vereist Microsoft 365 met dynamische matrixformules. Excel berekent bij openen; geen formules plakken. Zie README voor uitgevoerde controles.'),
     ]
@@ -460,7 +460,7 @@ def build(output, demo_date):
     # Empty reservation rows remain available without misleading pre-filled IDs.
     for r in range(5+len(TEST_RESERVATIONS),15): wb['Reserveringen'].cell(r,1).value=None
     build_documentation(wb['Documentatie'],day); build_log(wb['Log'])
-    for c,v in enumerate([day,'DEMO-01','overig','Demomedewerker','FICTIEF: demonstratiebestand aangemaakt.'],1): wb['Log'].cell(2,c,v)
+    for c,v in enumerate([day,'DEMO-01','overig','Demomedewerker','demonstratiebestand aangemaakt.'],1): wb['Log'].cell(2,c,v)
     overview=wb['Software-overzicht']; overview['A1']='Afgeleid van Installaties; niet hier typen.'
     overview['A2']=ArrayFormula(ref='A2',text=excel_formula(OVERZICHT_FORMULA))
     set_widths(overview,{'A':42,**{get_column_letter(i):15 for i in range(2,len(HEADSETS)+2)}})
@@ -495,7 +495,7 @@ def build(output, demo_date):
     wb['Uitleenadvies'].protection.sheet=True
     overview.protection.sheet=True
     wb.properties.creator='Portfolio demo'; wb.properties.lastModifiedBy='Portfolio demo'
-    wb.properties.title='VR uitleenplanner, fictieve portfolioadaptatie'
+    wb.properties.title='VR-uitleenplanner, fictieve portfolioadaptatie'
     wb.properties.description='Alle toestellen, personen en reserveringen zijn fictief.'
     wb.calculation.fullCalcOnLoad=True; wb.calculation.forceFullCalc=True; wb.calculation.calcMode='auto'
     buffer=BytesIO(); wb.save(buffer)
