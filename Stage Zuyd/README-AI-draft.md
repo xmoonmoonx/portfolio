@@ -31,15 +31,18 @@ door Kevin geschreven of gecontroleerd werk.
   code en het uitvoeren van de generator; Kevin bepaalde en controleerde het gewenste
   gedrag. De portfolioadaptatie bevat fictieve operationele gegevens en beide
   advieslijsten uit het oorspronkelijke project, inclusief uitsluitingsredenen.
-- **BlazePods, eerste handleiding:** [Markdown-werkversie](handleidingen/blazepods/blazepod_draft.md)
-  en [geannoteerd schermbeeld](handleidingen/blazepods/blazepod%20ui%20annotated.png).
-  Volgens Kevin merkte Elze op dat studenten de verbindingsstappen herhaalden terwijl
-  iPad en pods al verbonden waren; Kevin had beperkt rechtstreeks studentencontact.
-  Of een versie deze feedback volledig verwerkt, staat nog open. Markdown en beide
-  PDF-varianten zijn niet als gelijk of chronologisch geordend aangemerkt. De
-  Markdown bevat werknotities in commentaar. `Blazepod_handleiding.pdf` staat afwijkend
-  van de aangevraagde indeling in `_review/blazepods/`: pagina 2 bevat nog een zichtbare
-  TODO voor drie activiteitssuggesties. Er is geen definitieve versie gekozen.
+- **BlazePods, eerste handleiding:** [leeswijzer bij beide versies](handleidingen/blazepods/README.md).
+  De [latere Teams-PDF](handleidingen/blazepods/teamsversie_Blazepod_handleiding.pdf)
+  is het hoofdvoorbeeld; de [eerdere lokale PDF](handleidingen/blazepods/Blazepod_handleiding.pdf)
+  blijft beschikbaar als vergelijking. De latere export heeft een compactere opmaak en
+  drie activiteitssuggesties in plaats van een TODO. Volgens Kevins herinnering is het
+  Word-document via Teams verder bewerkt vanwege lokale problemen met tekstomloop.
+  Beide PDF's missen een expliciete route om verbinden over te slaan als de juiste
+  pods al verbonden zijn. Elze signaleerde dat studenten die stappen onnodig herhaalden.
+  De [Markdown-werkversie](handleidingen/blazepods/blazepod_draft.md) en het
+  [geannoteerde schermbeeld](handleidingen/blazepods/blazepod%20ui%20annotated.png)
+  blijven als aanvullend materiaal beschikbaar. De twee ruwe Markdown-fragmenten
+  blijven buiten de selectie in `_review/`.
 - **Open Brush, kandidaat voor de latere vergelijking:** [Markdown](handleidingen/open-brush/tilt-brush-open-brush-handleiding.md)
   en [v1-PDF](handleidingen/open-brush/tilt-brush-open-brush-handleiding-v1.pdf), met beide
   bijbehorende screenshots. De projectnotities van 2026-07-06 registreren de hoofdroute
@@ -107,6 +110,9 @@ vr-uitleenplanner/
   requirements.txt
 handleidingen/
   blazepods/
+    README.md
+    Blazepod_handleiding.pdf
+    teamsversie_Blazepod_handleiding.pdf
     blazepod_draft.md
     blazepod ui annotated.png
   open-brush/
@@ -129,11 +135,9 @@ werkwijze/
       tooling.md
 _review/
   blazepods/
-    Blazepod_handleiding.pdf
     blazepod_rant.md
     blazepod.md
     Blazepod_handleiding.docx
-    teamsversie_Blazepod_handleiding.pdf
   open-brush/
     project-notities.md
     tilt-brush-open-brush-handleiding-v1.docx
@@ -149,13 +153,13 @@ screenshots. De drie PDF's, samen vijf pagina's, en de drie losse afbeeldingen z
 visueel bekeken. Daarbij zijn geen zichtbare persoonsgegevens of interne accountgegevens
 aangetroffen. Dit is geen volledige controle van metadata of verborgen inhoud.
 
-`_review/` bevat na het overbrengen van de skill nog 8 bestanden en wordt uitsluitend onder `Stage Zuyd/` door de
+`_review/` bevat na het overbrengen van de skill en de twee BlazePods-PDF's nog 6 bestanden en wordt uitsluitend onder `Stage Zuyd/` door de
 portfolio-`.gitignore` uitgesloten. Deze lokale werkmap komt niet mee in een gewone
 Git-checkout en is niet bedoeld voor publicatie. Negeerregels verwijderen geen bestanden
 uit een handmatig gekopieerde map of ZIP.
 
-Naast het schrijfwerk blijft nodig: de BlazePods-versies en feedbackverwerking vergelijken,
-toestemming, bronvermelding,
+De BlazePods-versies zijn op 2026-11-11 vergeleken; beide PDF's zijn ongewijzigd naar
+de selectie verplaatst. Naast het schrijfwerk blijft nodig: toestemming, bronvermelding,
 metadata en eventuele verborgen inhoud controleren vóór delen. Ook de galerijbeelden in
 de Open Brush-screenshot vragen aandacht bij de beoordeling van beeldrechten.
 
