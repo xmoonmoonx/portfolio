@@ -29,8 +29,8 @@ door Kevin geschreven of gecontroleerd werk.
   Het concept beschrijft het uitleenprobleem, de keuze voor Excel, Kevins bijdrage en
   twee voorbeelden van testen en verbeteren. Claude en Codex verzorgden vrijwel alle
   code en het uitvoeren van de generator; Kevin bepaalde en controleerde het gewenste
-  gedrag. De portfolioadaptatie bevat fictieve operationele gegevens. De latere tweede
-  advieslijst uit het oorspronkelijke project zit niet in deze demo.
+  gedrag. De portfolioadaptatie bevat fictieve operationele gegevens en beide
+  advieslijsten uit het oorspronkelijke project, inclusief uitsluitingsredenen.
 - **BlazePods, eerste handleiding:** [Markdown-werkversie](handleidingen/blazepods/blazepod_draft.md)
   en [geannoteerd schermbeeld](handleidingen/blazepods/blazepod%20ui%20annotated.png).
   Volgens Kevin merkte Elze op dat studenten de verbindingsstappen herhaalden terwijl
@@ -102,7 +102,7 @@ controles daarvan. Dit zijn geen ongewijzigde kopieën van de operationele werkb
 vr-uitleenplanner/
   projecttoelichting.md
   README.md
-  vr-uitleenplanner-demo-v1.xlsx
+  vr-uitleenplanner-demo-v2.xlsx
   build-vr-demo.py
   requirements.txt
 handleidingen/

@@ -1,31 +1,45 @@
 ---
 status: working
 owner: Kevin
-last-reviewed: 2026-10-14
+last-reviewed: 2026-11-11
 source-confidence: verified-locally
 ---
 
-# VR-uitleenplanner, portfolio-demo
+# VR-uitleenplanner, portfolio-demo v2
 
 Lees eerst de [projecttoelichting](projecttoelichting.md) voor het probleem, mijn bijdrage en twee voorbeelden van testen en verbeteren.
 
-Deze portfolioadaptatie bevat uitsluitend fictieve toestellen, personen, installaties, notities en reserveringen. De modelnamen van de headsets zijn echt; de apparaten en hun administratie zijn verzonnen.
+Deze portfolioadaptatie bevat uitsluitend fictieve toestellen, installaties, personen en reserveringen. De hardwaremodelnamen zijn echt. De planner combineert software, toestelstatus, uitleenvolgorde en reserveringen om een passende headset te vinden.
 
-De planner helpt een uitleenmedewerker een beschikbare VR-headset met de juiste toepassing te vinden. Hij combineert installaties, toestelstatus, uitleenvolgorde en reserveringen in een gekozen tijdvak. Zo hoeft de medewerker die informatie niet in losse lijsten te vergelijken.
-
-Open [de demonstratie](vr-uitleenplanner-demo-v1.xlsx) in Microsoft 365 Excel met ondersteuning voor dynamische matrixformules. Kies op `Uitleenadvies` software en een tijdvak in de gele velden. De overige tabbladen tonen reserveringen, toestellen, installaties en uitleg.
+Open [de demonstratie](vr-uitleenplanner-demo-v2.xlsx) in Microsoft 365 Excel met dynamische matrixformules. Kies software en tijdvak in de gele velden op Uitleenadvies. Links staan geschikte toestellen, rechts toestellen die dezelfde software hebben maar niet beschikbaar zijn, met de reden. Beide lijsten blijven zichtbaar, ook als links geen toestel beschikbaar is. Installatie `onzeker` verschijnt in geen van beide lijsten.
 
 ## Fictieve gegevens
 
-Er zijn negen toestellen, `DEMO-01` tot en met `DEMO-09`, met uiteenlopende beheerstatussen, beschikbaarheid en uitleenvolgorde. De vijf reserveringen gebruiken `Demolener A` tot en met `Demolener E` en `Demomedewerker`. Twee reserveringen vormen bewust een dubbele boeking.
+Er zijn 25 headsetrecords, 31 toepassingen en 150 bevestigde installaties. Twee codes zijn placeholders zonder toestel; één toestel heeft uitsluitend onbekende installaties. Elf in-mdm-toestellen delen vijf fictieve preset-apps. Andere toestellen hebben individuele selecties. Sterrenspeurtocht Demo staat op 17 toestellen; Tekenruimte Demo en Virtuele Markt Demo elk op 10. Deze populaire apps vormen herkenbare gedeelde blokken, ook rechts in Installaties. De latere oorspronkelijke bootstrap heeft 25 records, 31 toepassingen en 139 bevestigde installaties.
 
-`Interne VR-suite` heeft een eigen installatievlag. De modules `Kennismaking`, `Samenwerken` en `Besluitvorming` hebben elk een aparte kolom. Een geïnstalleerde suite of module bewijst niet dat andere modules aanwezig zijn. `Bewegingslab Demo`, `Atelier Demo` en `Ruimtereis Demo` zijn zelfstandige fictieve toepassingen. `onzeker` telt niet als geïnstalleerd.
+Interne VR-suite heeft een eigen installatievlag en zes afzonderlijk bijgehouden modules. Een geïnstalleerde suite of module bewijst niet dat andere modules aanwezig zijn. De overige apps, waaronder Bewegingslab Demo, zijn fictieve zelfstandige toepassingen.
+
+Lagere uitleenvolgorde gaat voor. Quest 2 in-mdm heeft standaard 10, buiten-mdm 40, onzeker 60 en Quest 3S 100. De waarde blijft per toestel aanpasbaar. Alleen status `beschikbaar`, installatie `ja`, geen `planning-negeren` en geen actieve overlap leveren advies op. Gereserveerd en uitgeleend blokkeren; terug en geannuleerd niet. Aansluitende tijdvakken overlappen niet.
+
+## Scenario's proberen
+
+De begininstelling is **16 november 2026, 10:00 tot 12:00**. Gebruik die datum voor de proeven. Het vaste voorbeeld blijft later begrijpelijk.
+
+| Proef | Verwacht resultaat |
+| --- | --- |
+| Open Interne VR-suite | Links DEMO-01, 03, 04, 05 en 21. Rechts DEMO-02, 22, 23, 06, 07 en 08. |
+| Bekijk DEMO-02 | Rechts wegens reservering. Beide actieve overlappende boekingen tonen DUBBELE BOEKING. |
+| Bekijk de overige rechterregels | Redenen: controleren, uitgeleend, updaten, planning-negeren en niet-uitleenbaar. |
+| Kies Interne VR-suite - Kennismaking | Links alleen DEMO-01 en DEMO-03. Een suite-vlag is geen bewijs voor deze module. |
+| Kies Interne VR-suite - Besluitvorming | Links alleen DEMO-05 met laatste-headsetwaarschuwing; rechts DEMO-08. |
+| Zet bij Besluitvorming eerst einde op 15:00, dan start op 14:00 | Links geen geschikte headset en geen waarschuwing. Rechts DEMO-05 door reservering en DEMO-08 door status. |
+| Kies Ruimtereis Demo | Beide lijsten leeg: onbekende installatie telt niet als ja. |
+| Kies Atelier Demo, herstel 10:00 tot 12:00 | Alleen DEMO-05 links, zonder waarschuwing omdat advies-meenemen nee is. |
+| Kies Vormstudio Demo | MDM-toestellen met prioriteit 10 staan voor buiten-mdm met 40 en Quest 3S met 100. |
 
 ## Genereren
 
-Benodigd: Python 3.10 of nieuwer en de dependency in [requirements.txt](requirements.txt). De builder heeft geen template, inventarisbestand, account of verbinding met de stageomgeving nodig. Alle fictieve gegevens staan in het herkenbare configuratiegedeelte van [build-vr-demo.py](build-vr-demo.py).
-
-Voer deze opdrachten uit in deze map:
+Benodigd: Python 3.10 of nieuwer en [requirements.txt](requirements.txt). [build-vr-demo.py](build-vr-demo.py) bevat alle fictieve configuratie en heeft geen template, privébestand of service nodig.
 
 ```sh
 python3 -m venv .venv
@@ -33,49 +47,28 @@ python3 -m venv .venv
 .venv/bin/python build-vr-demo.py
 ```
 
-Op Windows gebruik je `.venv\Scripts\python.exe` voor de laatste twee opdrachten. De routine-uitvoer heet `vr-uitleenplanner-demo.generated.xlsx`. De builder weigert bestaande bestanden te overschrijven. Sluit een eerdere export en kies een nieuwe uitvoernaam wanneer je opnieuw bouwt:
+Op Windows gebruik je `.venv\Scripts\python.exe`. De routine-uitvoer heet `vr-uitleenplanner-demo.generated.xlsx`. Bestaande bestanden worden niet overschreven. Voor een andere datum of uitvoernaam:
 
 ```sh
 .venv/bin/python build-vr-demo.py --demo-date 2026-11-16 --output nieuwe-demo.generated.xlsx
 ```
 
-`--demo-date` stuurt alle demonstratiedatums vanuit één instelling. Open het resultaat in Excel: de formules worden volledig meegeleverd en hoeven niet handmatig geplakt te worden. Python schrijft formules maar berekent ze zelf niet. Als jouw Excel-sessie op handmatige berekening staat, gebruik **Formules > Nu berekenen** of F9 na invoerwijzigingen. De versie `v1` is een bewuste, gecontroleerde portfoliosnapshot met opgeslagen Excel-resultaten; gewone builds blijven `.generated.xlsx`.
-
-## Scenario's proberen
-
-De begininstelling is **16 november 2026, 10:00 tot 12:00**. Gebruik voor onderstaande proeven steeds die datum. Dit vaste voorbeeld blijft ook maanden later bruikbaar.
-
-| Proef | Verwacht resultaat |
-| --- | --- |
-| Kies `Interne VR-suite` | `DEMO-01`, `DEMO-03`, `DEMO-04`, `DEMO-05`, in deze volgorde. |
-| Bekijk `DEMO-02` op Reserveringen | Twee actieve overlappende boekingen blokkeren dit toestel. Beide tonen `DUBBELE BOEKING`. |
-| Bekijk `DEMO-03` en `DEMO-04` | De teruggebrachte en geannuleerde boekingen blokkeren niet, ook al overlappen hun tijden. |
-| Bekijk `DEMO-05` | De actieve boeking van 14:00 tot 16:00 blokkeert het beginnende demotijdvak niet. |
-| Kies `Interne VR-suite - Kennismaking` | Alleen `DEMO-01` en `DEMO-03`. De suite-vlag van `DEMO-04` is geen bewijs voor deze module. |
-| Kies `Interne VR-suite - Besluitvorming` | Alleen `DEMO-05`, met de waarschuwing voor de laatste beschikbare headset. |
-| Zet bij Besluitvorming het einde op 15:00 en daarna de start op 14:00 | Geen geschikte headset. Geen laatste-headsetwaarschuwing bij nul beschikbare toestellen. |
-| Kies `Bewegingslab Demo`, herstel 10:00 tot 12:00 | Dezelfde vier beschikbare toestellen als bij de suite. |
-| Kies `Ruimtereis Demo` | Geen geschikte headset; de onbekende installatie op `DEMO-09` telt niet als aanwezig. |
-| Kies `Atelier Demo` | Alleen `DEMO-05`, zonder waarschuwing: `advies-meenemen` staat voor deze app op `nee`. |
-
-Een lagere `uitleenvolgorde` gaat voor. Alleen `beschikbaar`, installatie `ja`, beheerstatus anders dan `planning-negeren` en geen actieve overlap geven advies. `gereserveerd` en `uitgeleend` blokkeren; `terug` en `geannuleerd` niet. Aansluitende tijdvakken overlappen niet. De suite-keuze kijkt naar de eigen suite-kolom, zonder modules samen te voegen.
+Python schrijft de formules; Excel berekent ze. Handmatig formules plakken is niet nodig. Staat de Excel-sessie op handmatige berekening, gebruik dan F9 of Formules > Nu berekenen. De v2-snapshot bevat opgeslagen Excel-resultaten.
 
 ## Herkomst en aanpassingen
 
 Kevin stuurde het oorspronkelijke probleemoplossingsproces aan en werkte samen met Claude en Codex. AI schreef vrijwel alle code en voerde de Python-generator uit. Kevin verduidelijkte eisen, besprak oplossingen en controleerde het gedrag in Excel. De keuze voor de Python/Excel-werkwijze ontstond in die samenwerking.
 
-Deze latere portfolioadaptatie is met Codex gemaakt. Als uitgangspunt is de latere templateversie met dynamisch uitleenadvies, afzonderlijke modules en dubbeleboekingscontrole gebruikt. De oudere end-to-end builder vertegenwoordigt een andere, minder complete architectuur. De werkkopie mist nog ingevoerde dynamische formules. Herbruikbare opmaak- en tabelcode komt uit de bijbehorende bootstrap; de demo genereert nu zelfstandig een volledig nieuw bestand.
+Deze latere portfolioadaptatie is met Codex gemaakt. De tweede lijst volgt de latere bootstrap en het structuurontwerp, ook al ontbreekt die in de eerder gekozen opgeslagen template. De vier kernformules komen inhoudelijk overeen met de bootstrap. De rangschikking is geen nieuw algoritme.
 
-Voor het portfolio zijn alle operationele gegevens vervangen, de datum configureerbaar gemaakt en de handleiding aangepast. Tabellen, dropdowns, validatie, conditionele opmaak, controlecellen en de installatiegerichte softwareweergave blijven behouden. De berekende weergaven zijn zonder wachtwoord beschermd; de gele invoervelden blijven bewerkbaar. De uitbreiding met een tweede advieslijst uit de bootstrap is niet toegevoegd: die staat nog niet in de gekozen opgeslagen template.
+Ten opzichte van v1 zijn de tweede lijst, representatieve gegevensomvang, het gedeelde MDM-preset, de prioriteitsconventie, meegroeiende overzichtopmaak en formuleherstel op Documentatie hersteld. De laatste-headsetwaarschuwing gebruikt de bestaande bootstrapcorrectie: precies één beschikbaar toestel, niet nul. Alleen de oude opgeslagen template gebruikte nog nul of één.
 
-De handmatige formule-plakstap is vervangen door correct opgeslagen Excel-formules en metadata voor dynamische matrices. Dit verandert de uitleenregels niet. Eén afzonderlijke gedragswijziging is meegenomen: de opgeslagen template waarschuwde ook bij **nul** beschikbare headsets. De demo gebruikt de al aanwezige bootstrapcorrectie, waarschuwen bij **precies één**. Ook de al bestaande validatie van eindtijd na starttijd en de uitleg van de 24-uursperiode zijn meegenomen.
+## Onderhoud, controles en grenzen
 
-## Controles en grenzen
+Nieuwe headsets horen in Headsets én Installaties, met dezelfde unieke code. Apps horen op Software en als gelijknamige kolom in Installaties. Controlecellen signaleren ontbrekende codes en afwijkende appnamen. Log is optioneel en alleen aanvullen. Documentatie bevat uitleg en herstelkopieën van de vier dynamische formules.
 
-De verificatie omvat zelfstandig genereren in een schone tijdelijke Python-omgeving, Excel-herberekening, de bovenstaande scenario's, formulefouten, tabellen en validatie, visuele inspectie en controle van de inhoud en bestandsmetadata op achtergebleven brongegevens. De oorspronkelijke stagebestanden zijn niet gewijzigd.
+Voorbereide grenzen: Headsets tot rij 60, Software tot rij 80, Reserveringen tot rij 204, installatievalidatie tot AZ60 en overzichtopmaak tot BZ300. Breid tabel, formules, validatie en opmaak samen uit als je deze grenzen overschrijdt. Plakken kan invoervalidatie omzeilen. De dubbeleboekingswaarschuwing signaleert een conflict maar verhindert het niet.
 
-De ingebouwde spreadsheet-previewengine bleek niet geschikt om deze dynamische tabelverwijzingen betrouwbaar door te rekenen. Daarom zijn native Excel-resultaten gebruikt voor de rekencontrole. Er is geen compatibiliteitsclaim voor LibreOffice, Google Sheets, oudere Excel-versies of Excel voor het web.
+De verificatie omvat 37 scenario's in native Excel voor beide lijsten, volgorde, uitsluitingsredenen, modules, waarschuwingen en tijdvakgrenzen, zonder formulefouten. Ook gecontroleerd: visuele weergaven, tabel- en validatiedefinities, een geïsoleerde build met alleen de dependencies en een scan op originele gegevens, externe koppelingen en metadata. De oorspronkelijke bestanden blijven ongewijzigd.
 
-`nu-in-gebruik` blijft de werkelijke huidige klok gebruiken. Voor het vaste voorbeeld is het gekozen tijdvak op `Uitleenadvies` bepalend. Lege start en eind gebruiken de huidige tijd; alleen een ingevulde start betekent de volgende 24 uur.
-
-Dit blijft een spreadsheetdemonstratie, geen gelijktijdig boekingssysteem. De waarschuwing signaleert dubbele boekingen maar verhindert ze niet. Plakken kan Excel-validatie omzeilen. Gebruik de voorbereide reserveringsregels tot rij 204; breid daarna de tabel, formules en validatie samen uit. Headsets moeten in beide brontabellen staan en appnamen moeten exact overeenkomen. Zie `Documentatie` in het workbook.
+De previewengine rekent deze dynamische tabelverwijzingen niet betrouwbaar door; de rekencontrole gebruikt native Excel. Er is geen compatibiliteitsclaim voor andere spreadsheetprogramma's of Excel voor het web. `nu-in-gebruik` gebruikt de actuele klok; het advies gebruikt het gekozen tijdvak. Lege start en eind betekenen nu; alleen start betekent de volgende 24 uur.

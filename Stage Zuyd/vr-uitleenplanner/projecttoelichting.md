@@ -11,7 +11,7 @@ source-confidence: unverified
 
 Tijdens mijn stage bij de Technology Space van Zuyd Hogeschool wilde ik de administratie van VR-headsets bruikbaarder maken voor de uitleen. De bestaande Excel-lijsten legden vast welke software op welke headset stond. Mijn oplossing moest ook helpen bij de vervolgvraag: welke geschikte headset kunnen we voor dit tijdvak uitlenen, en welke heeft de voorkeur?
 
-**Probeer de [Excel-demo met fictieve gegevens](vr-uitleenplanner-demo-v1.xlsx).** De [gebruiksuitleg](README.md#scenarios-proberen) bevat concrete scenario's en verwachte uitkomsten. Open de demo in Microsoft 365 Excel met ondersteuning voor dynamische matrixformules.
+**Probeer de [Excel-demo met fictieve gegevens](vr-uitleenplanner-demo-v2.xlsx).** De [gebruiksuitleg](README.md#scenarios-proberen) bevat concrete scenario's en verwachte uitkomsten. Open de demo in Microsoft 365 Excel met ondersteuning voor dynamische matrixformules.
 
 ## Ontwerpen voor de mensen die ermee verder moesten
 
@@ -35,7 +35,7 @@ Dit was een concrete toets van mijn eis dat de planner moest kunnen meegroeien. 
 
 Een headset kan de juiste software hebben en toch niet uitleenbaar zijn. Op 15 juni vroeg ik om ook die toestellen zichtbaar te maken. Na het bespreken van alternatieven koos ik voor twee lijsten naast elkaar: het uitleenadvies en de overige toestellen met de gekozen software, inclusief de reden waarom ze niet beschikbaar waren.
 
-Die uitbreiding maakte onderscheid tussen een ontbrekende installatie, een blokkade door de toestelstatus en een reservering. **Deze latere tweede lijst zit niet in de meegeleverde portfolio-demo**, die op een andere opgeslagen versie is gebaseerd.
+Die uitbreiding maakte onderscheid tussen een ontbrekende installatie, een blokkade door de toestelstatus en een reservering. De meegeleverde portfolio-demo bevat beide lijsten. De begininstelling toont zowel beschikbare toestellen als toestellen die door een reservering of hun status niet uitleenbaar zijn. Onzekere installaties verschijnen in geen van beide lijsten.
 
 ## Wat dit voorbeeld laat zien
 
