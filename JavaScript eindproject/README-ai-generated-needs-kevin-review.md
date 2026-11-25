@@ -77,5 +77,13 @@ Prettier is bedoeld voor codeopmaak; er is geen buildstap voor de browsercode.
 Mijn controles tijdens het project waren handmatig. Het huidige `npm test`-script is
 een placeholder, geen testsuite. De selectiemodule noemt bovendien een bekende grens:
 een netwerkverzoek dat blijft hangen heeft nog geen expliciete timeout. Deze
-portfoliotoelichting is gebaseerd op de broncode en mijn terugblik; de applicatie is
-voor deze schrijfslag niet opnieuw in de browser getest.
+portfoliotoelichting is gebaseerd op de broncode en mijn terugblik. Op 25 november 2026
+voerde de AI-assistent een aanvullende browsercontrole uit. Selectie, een korte reeks
+snelle wisselingen, taalkeuze en het toevoegen, hernoemen, bewaren en verwijderen van
+teamleden werkten in die controle, ook met een smalle browserweergave.
+
+Die recente controle is geen bewijs van mijn oorspronkelijke tests. Er bleven
+verbeterpunten zichtbaar: een lege beginstaat zonder instructie, beperkte
+toetsenbordbediening en gedeeltelijke vertaling. Evolutienamen komen uit de API-keten;
+vertalingen daarvan vragen aanvullende soortgegevens die de huidige implementatie
+niet ophaalt. Netwerkfouten en fysieke mobiele apparaten zijn niet opnieuw getest.

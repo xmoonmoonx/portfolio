@@ -13,4 +13,4 @@ Ik ben MBO-student software development, met een basis in webontwikkeling en int
 
 ## Mijn rol
 
-Ik gebruikte AI intensief voor code en documentatie. In de toelichtingen onderscheid ik mijn eisen, keuzes en praktijktests van de uitwerking door AI en feedback van anderen. Dit portfolio is nog in voorbereiding; ook deze introductie en de nieuwe projecttoelichting zijn AI-concepten die ik nog persoonlijk moet nalopen. Stagevoorbeelden zijn niet automatisch vrijgegeven voor publicatie.
+Ik gebruikte AI intensief voor code en documentatie. In de toelichtingen onderscheid ik mijn eisen, keuzes en praktijktests van de uitwerking door AI en feedback van anderen. Dit portfolio is nog in voorbereiding; ook deze introductie en de begeleidende projectteksten zijn AI-concepten die ik nog persoonlijk moet nalopen. Stagevoorbeelden zijn niet automatisch vrijgegeven voor publicatie.

@@ -50,7 +50,10 @@ terugblik, geen gemeten modelvergelijking en geen modeltoeschrijving aan PLEO.
 Een bruikbare toon maakte een concept nog niet inhoudelijk gecontroleerd. De
 [Open Brush-handleiding](../handleidingen/open-brush/tilt-brush-open-brush-handleiding.md)
 werd volgens de projectnotities op 3 en 6 juli lokaal getest en bijgesteld. De
-frisse-ogen-test en review door de supervisor stonden daarna nog open.
+frisse-ogen-test en review door Elze, zijn stagebegeleider, stonden in die notities nog
+open. Kevin leverde handleidingen aan en verwerkte ontvangen feedback, maar had niet
+volledig zicht op eventuele vervolgtests. Die registratie bewijst daarom niet dat
+latere controles niet plaatsvonden. Zie de [Open Brush-toelichting](../handleidingen/open-brush/README-ai-generated-needs-kevin-review.md).
 
 ## Over deze portfolioadaptatie
 

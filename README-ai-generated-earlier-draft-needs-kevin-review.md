@@ -1,5 +1,5 @@
 ---
-status: draft
+status: deprecated
 owner: Kevin
 last-reviewed: 2026-10-14
 source-confidence: unverified
@@ -7,8 +7,9 @@ source-confidence: unverified
 
 # Portfolio van Kevin van Dijk
 
-> AI-concept als uitgangspunt voor mijn eigen formulering. De meeste voorbeeldbestanden
-> staan inmiddels in deze repository; de begeleidende portfolioteksten moeten nog worden geschreven.
+> Oud AI-concept van 14 oktober 2026, bewaard voor latere formulering. De schrijfpunten
+> hieronder zijn historisch en vormen geen actuele takenlijst. Begin bij de
+> [huidige portfolio-introductie](README-ai-generated-needs-kevin-review.md).
 
 Ik ben MBO-student software development, met een basis in webontwikkeling en interesse in breder softwarewerk, vooral Python, data en systemen. In dit portfolio verzamel ik werk dat ik aan werkgevers wil laten zien en in een gesprek kan toelichten: wat ik wilde bereiken, welke keuzes ik maakte en hoe ik het resultaat controleerde.
 

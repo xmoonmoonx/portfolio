@@ -14,7 +14,8 @@ reacties, moderatie, zoeken en sorteren. Het project gebruikt PHP, MariaDB en Tw
 Voor mij was het ook een oefening in het structureren van een groter project en het
 samenwerken met AI zonder alle eerdere keuzes in een chat te hoeven onthouden.
 
-[Bekijk de code en installatie-instructies](25-eindopdracht-php/README.md).
+[Bekijk de code en oorspronkelijke installatie-instructies](25-eindopdracht-php/README.md).
+Lees vóór het opzetten ook het [gedateerde supplement](supplement-2026-11-25-ai-generated-needs-kevin-review.md).
 
 ## Opdracht en eigen keuzes
 
@@ -98,7 +99,8 @@ service-refactor en niet-geïmplementeerde purge-functionaliteit. Ook reactie-th
 staan in het ontwerp, maar zijn volgens de implementatienotities nog geen werkende
 functie. Een databasekolom of diagram is dus niet hetzelfde als een afgeronde feature.
 
-Deze toelichting is opgesteld op basis van de bestanden en mijn terugblik. Voor deze
-schrijfslag is de PHP-app niet opnieuw in een browser getest. De oorspronkelijke
-projectdocumentatie en code zijn niet aangepast om het project achteraf vollediger
-te laten lijken.
+Deze toelichting is opgesteld op basis van de bestanden en mijn terugblik. Op
+25 november 2026 heeft de AI-assistent daarnaast een beperkte browser- en setupcontrole
+uitgevoerd. Het [gedateerde supplement](supplement-2026-11-25-ai-generated-needs-kevin-review.md)
+beschrijft de resultaten, ontbrekende installatie-instructies en onderhoudspunten.
+De oorspronkelijke projectdocumentatie en code zijn daarbij niet aangepast.
