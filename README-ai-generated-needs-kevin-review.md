@@ -8,7 +8,7 @@ Ik ben MBO-student software development, met een basis in webontwikkeling en int
 | --- | --- |
 | [VR-uitleenplanner](Stage%20Zuyd/vr-uitleenplanner/projecttoelichting.md) | Een praktisch uitleenprobleem, de afweging voor Excel en twee concrete voorbeelden van testen en verbeteren. Met een werkende demo met fictieve gegevens. |
 | [JavaScript: Pokédex](JavaScript%20eindproject/README-ai-generated-needs-kevin-review.md) | Een compact schoolproject met API-aanroepen, aandacht voor snel wisselen en ontbrekende vertalingen. Concepttoelichting met mijn bijdrage en de aanleiding om later meer te documenteren. |
-| [PHP: blog](PHP%20eindproject/25-eindopdracht-php/) | Een grotere schoolopdracht met vastgelegde eisen, besluiten en samenwerkingsafspraken. Een persoonlijke projecttoelichting volgt nog. |
+| [PHP: blog](PHP%20eindproject/README-ai-generated-needs-kevin-review.md) | Een grotere schoolopdracht met vastgelegde besluiten, AI-samenwerking en scopekeuzes. Concepttoelichting met een terugblik op het nut en de hoeveelheid documentatie. |
 | [Stage: handleidingen en werkwijze](Stage%20Zuyd/README-ai-generated-needs-kevin-review.md) | Een selectie van handleidingen, concepten en herbruikbare schrijfinstructies. De leeswijzer beschrijft hun verschillende reviewstatussen. |
 
 ## Mijn rol
