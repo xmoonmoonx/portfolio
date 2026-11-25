@@ -15,7 +15,11 @@ Voor mij was het ook een oefening in het structureren van een groter project en 
 samenwerken met AI zonder alle eerdere keuzes in een chat te hoeven onthouden.
 
 [Bekijk de code en oorspronkelijke installatie-instructies](25-eindopdracht-php/README.md).
-Lees vóór het opzetten ook het [gedateerde supplement](supplement-2026-11-25-ai-generated-needs-kevin-review.md).
+De oorspronkelijke installatie-instructies missen twee stappen: het vaste URL-pad
+aanpassen aan de eigen locatie en de TinyMCE-editorbestanden beschikbaar maken in de
+publieke map. Lees vóór het opzetten het
+[gedateerde supplement](supplement-2026-11-25-ai-generated-needs-kevin-review.md)
+voor deze setupbeperkingen en de overige bevindingen.
 
 ## Opdracht en eigen keuzes
 

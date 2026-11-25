@@ -86,4 +86,11 @@ Die recente controle is geen bewijs van mijn oorspronkelijke tests. Er bleven
 verbeterpunten zichtbaar: een lege beginstaat zonder instructie, beperkte
 toetsenbordbediening en gedeeltelijke vertaling. Evolutienamen komen uit de API-keten;
 vertalingen daarvan vragen aanvullende soortgegevens die de huidige implementatie
-niet ophaalt. Netwerkfouten en fysieke mobiele apparaten zijn niet opnieuw getest.
+niet ophaalt. Fysieke mobiele apparaten zijn niet opnieuw getest.
+
+Een aanvullende modulecontrole door de AI-assistent op 25 november 2026 bevestigde
+een foutpad: als alleen het ophalen van de evolutieketen mislukt, worden ook de al
+geladen Pokémon-details gewist en verschijnt de algemene foutmelding. De controle
+gebruikte een tijdelijke kopie van de oorspronkelijke modules met gesimuleerde
+API-antwoorden, waaronder een HTTP 503 voor de evolutieketen. Dit was geen nieuwe
+browsertest. De fout is hier vastgelegd; de projectcode is niet aangepast.

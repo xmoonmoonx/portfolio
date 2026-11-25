@@ -1,6 +1,6 @@
 # Portfolio van Kevin van Dijk
 
-Ik ben MBO-student software development, met een basis in webontwikkeling en interesse in breder softwarewerk. Hier verzamel ik projecten om te laten zien hoe ik problemen uitwerk, keuzes vastleg en controleer of een oplossing zich gedraagt zoals bedoeld.
+Ik volg het certificaattraject Software Development bij REA College, met een basis in webontwikkeling en interesse in breder softwarewerk. Ik heb certificaten behaald voor JavaScript, PHP en SQL. Hier verzamel ik projecten om te laten zien hoe ik problemen uitwerk, keuzes vastleg en controleer of een oplossing zich gedraagt zoals bedoeld.
 
 ## Waar te beginnen
 
