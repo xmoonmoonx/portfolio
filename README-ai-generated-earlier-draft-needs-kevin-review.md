@@ -38,7 +38,7 @@ Mijn nadruk lag op specificeren, structuur en samenwerking. AI leverde veel impl
 
 Tijdens mijn stage werkte ik aan handleidingen, hardwarevraagstukken en ondersteuning van de uitleen. Daarbij keek ik naar de lokale situatie en naar wat studenten en docenten nodig hebben om apparatuur te gebruiken.
 
-[Bekijk de stageselectie en de schrijfpunten](Stage%20Zuyd/README-AI-draft.md)
+[Bekijk de stageselectie en de schrijfpunten](Stage%20Zuyd/README-ai-generated-needs-kevin-review.md)
 
 Er staan nu voorbeelden van mijn eerste BlazePods-handleiding, de later lokaal geteste Open Brush-handleiding en een ongeverifieerd AI-concept voor PLEO. Ook zijn samenwerkingsprincipes en een [VR-uitleenplanner met fictieve gegevens](Stage%20Zuyd/vr-uitleenplanner/README.md) aanwezig. Die planner combineert beschikbare headsets, geïnstalleerde software, uitleenvolgorde en reserveringen.
 
