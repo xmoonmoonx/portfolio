@@ -43,12 +43,14 @@ door Kevin geschreven of gecontroleerd werk.
   [geannoteerde schermbeeld](handleidingen/blazepods/blazepod%20ui%20annotated.png)
   blijven als aanvullend materiaal beschikbaar. De twee ruwe Markdown-fragmenten
   blijven buiten de selectie in `_review/`.
-- **Open Brush, kandidaat voor de latere vergelijking:** [Markdown](handleidingen/open-brush/tilt-brush-open-brush-handleiding.md)
-  en [v1-PDF](handleidingen/open-brush/tilt-brush-open-brush-handleiding-v1.pdf), met beide
-  bijbehorende screenshots. De projectnotities van 2026-07-06 registreren de hoofdroute
-  en bediening als lokaal geverifieerd. Review door Elze en een frisse-ogen-test stonden
-  nog open; dit is dus geen volledig goedgekeurde handleiding. Oudere conceptmeldingen
-  in de notities moeten naast de latere, gedateerde testbevindingen worden gelezen.
+- **Open Brush:** [toelichting op praktijktests en overdracht](handleidingen/open-brush/README.md),
+  [PDF](handleidingen/open-brush/tilt-brush-open-brush-handleiding-v1.pdf) en
+  [oorspronkelijke projectnotities](handleidingen/open-brush/project-notities.md).
+  De notities leggen lokale controles van 3 en 6 juli vast. Kevin leverde de handleiding
+  aan Elze en verwerkte ontvangen feedback; hij had geen volledig zicht op eventuele
+  vervolgtests met studenten of stagiairs. Open reviewpunten zijn daarom een stand van
+  zijn registratie, geen bewijs dat die controles nooit plaatsvonden. De toelichting
+  helpt ook oudere conceptmeldingen van latere testbevindingen te onderscheiden.
 - **PLEO:** [oorspronkelijk concept](handleidingen/pleo/pleo-handleiding.md).
   **Ongeverifieerd AI-concept, geen gebruiksklare handleiding.** De projectnotities
   vermelden een AI-concept zonder inhoudelijke controle per apparaat door Kevin.
@@ -116,6 +118,8 @@ handleidingen/
     blazepod_draft.md
     blazepod ui annotated.png
   open-brush/
+    README.md
+    project-notities.md
     tilt-brush-open-brush-handleiding.md
     tilt-brush-open-brush-handleiding-v1.pdf
     screenshots/
@@ -139,7 +143,6 @@ _review/
     blazepod.md
     Blazepod_handleiding.docx
   open-brush/
-    project-notities.md
     tilt-brush-open-brush-handleiding-v1.docx
   pleo/
     project-notities.md
@@ -153,7 +156,7 @@ screenshots. De drie PDF's, samen vijf pagina's, en de drie losse afbeeldingen z
 visueel bekeken. Daarbij zijn geen zichtbare persoonsgegevens of interne accountgegevens
 aangetroffen. Dit is geen volledige controle van metadata of verborgen inhoud.
 
-`_review/` bevat na het overbrengen van de skill en de twee BlazePods-PDF's nog 6 bestanden en wordt uitsluitend onder `Stage Zuyd/` door de
+`_review/` bevat na het overbrengen van de skill, de twee BlazePods-PDF's en de Open Brush-notities nog 5 bestanden en wordt uitsluitend onder `Stage Zuyd/` door de
 portfolio-`.gitignore` uitgesloten. Deze lokale werkmap komt niet mee in een gewone
 Git-checkout en is niet bedoeld voor publicatie. Negeerregels verwijderen geen bestanden
 uit een handmatig gekopieerde map of ZIP.
