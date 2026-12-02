@@ -1,7 +1,7 @@
 ---
 status: draft
 owner: Kevin
-last-reviewed: 2026-11-25
+last-reviewed: 2026-12-02
 source-confidence: unverified
 ---
 
@@ -13,9 +13,15 @@ Voor mijn JavaScript-eindopdracht maakte ik een Pokédex met gegevens uit PokéA
 Je kunt Pokémon bekijken, informatie in verschillende talen lezen en een team van
 maximaal zes Pokémon samenstellen dat lokaal in de browser wordt bewaard.
 
-Volgens mijn herinnering was de opdracht een Pokédex bouwen via API-aanroepen.
-De oorspronkelijke opdrachttekst is niet meer beschikbaar. De functies hieronder
-beschrijven mijn project; ze zijn geen reconstructie van wat school verplicht stelde.
+Op 1 december 2026 vond ik mijn tekstkopie van de oorspronkelijke opdracht terug,
+met eigen notities en verwijzingen naar de voorbeeldafbeeldingen. De opdracht vroeg
+om een Pokédex met onder meer teambeheer, lokale opslag, statistieken via canvas,
+generaties en evolutieketens. Ook ES modules, caching, een werkende mobiele layout
+en grondig testen waren voorgeschreven. Meertaligheid was de bonusopdracht.
+
+De precieze module-indeling, het omgaan met snel wisselende selecties en de
+terugval bij ontbrekende vertalingen waren keuzes in de uitwerking. De voorbeelden
+hieronder lichten die uitwerking toe.
 
 [Bekijk de broncode](23-eindopdracht-javascript/).
 

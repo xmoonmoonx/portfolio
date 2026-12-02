@@ -1,7 +1,7 @@
 ---
 status: draft
 owner: Kevin
-last-reviewed: 2026-11-25
+last-reviewed: 2026-12-02
 source-confidence: unverified
 ---
 
@@ -23,16 +23,21 @@ voor deze setupbeperkingen en de overige bevindingen.
 
 ## Opdracht en eigen keuzes
 
-De [opdrachtsamenvatting](25-eindopdracht-php/docs/assignment-spec.md) is een bewerkte
-werkreferentie, geen letterlijke kopie van de oorspronkelijke schoolopdracht. Die
-originele tekst is niet meer beschikbaar. De samenvatting beschrijft onder meer
-auteursrechten op eigen berichten, reacties, moderatie, zoeken, sorteren en een
-teksteditor. Ook de bewuste weglating van e-mailmeldingen staat erin.
+Op 1 december 2026 vond ik de opgeslagen tekst van de oorspronkelijke opdracht
+terug. De [opdrachtsamenvatting](25-eindopdracht-php/docs/assignment-spec.md) in het
+project blijft een bewerkte werkreferentie. De opdracht vroeg onder meer om
+berichten die alleen de eigen auteur kan wijzigen, reacties, moderatie, zoeken,
+sorteren en een teksteditor. Ook classes, scheiding van logica en presentatie en
+een opzet waarin de opslag later vervangen kan worden, stonden in de opdracht.
 
-De documentatie benoemt vertaalbare interface-elementen in Nederlands, Engels en
-Spaans als een eigen doel. Volgens mijn herinnering vroeg mijn docent daarnaast
-mondeling om SQL en een klassendiagram. Zonder de originele opdracht wil ik niet
-iedere technische keuze achteraf als verplichte of extra functionaliteit presenteren.
+De geschreven opdracht liet de opslagtechniek vrij. Mijn docent stelde SQL en een
+klassendiagram als aanvullende eisen. Vertaalbare interface-elementen in Nederlands,
+Engels en Spaans waren een eigen uitbreiding; meertaligheid stond niet in de opdracht.
+
+E-mailnotificaties stonden wel in de opdracht, maar zijn niet geïmplementeerd.
+In de [projectafspraken](25-eindopdracht-php/ai-context.md) staat expliciet dat
+opdracht 4.2 mocht worden overgeslagen. De reden daarvoor is niet vastgelegd;
+een mogelijk verband met verouderd lesmateriaal is niet bevestigd.
 
 ## Mijn bijdrage en die van AI
 
@@ -71,8 +76,8 @@ van context, maar controleert niet automatisch of alle uitleg inhoudelijk nog kl
 
 **Moderatie volgen zoals de opdracht was geïnterpreteerd.** Het ontwerp bevatte
 verschillende rollen. De vastgelegde discussie wees strengere moderatierechten af:
-de opgeslagen opdrachtsamenvatting gaf alle ingelogde auteurs de mogelijkheid om
-reacties te modereren. De keuze en de reden werden bewaard, zodat dit voorstel niet
+de opdracht vroeg dat ingelogde auteurs reacties konden modereren, zonder dit te
+beperken tot reacties onder hun eigen berichten. De keuze en de reden werden bewaard, zodat dit voorstel niet
 steeds opnieuw als vanzelfsprekende verbetering terugkwam.
 
 **Een refactor uitstellen.** Het ontwerp voorzag aparte services voor berichten,
@@ -101,7 +106,8 @@ De [bekende beperkingen](25-eindopdracht-php/docs/known-limitations.md) noemen o
 meer het verschil tussen toegestane editoropmaak en HTML-filtering, de uitgestelde
 service-refactor en niet-geïmplementeerde purge-functionaliteit. Ook reactie-threads
 staan in het ontwerp, maar zijn volgens de implementatienotities nog geen werkende
-functie. Een databasekolom of diagram is dus niet hetzelfde als een afgeronde feature.
+functie. Reactie-threads waren een bonus in de opdracht, net als likes en dislikes.
+Een databasekolom of diagram is dus niet hetzelfde als een afgeronde feature.
 
 Deze toelichting is opgesteld op basis van de bestanden en mijn terugblik. Op
 25 november 2026 heeft de AI-assistent daarnaast een beperkte browser- en setupcontrole
