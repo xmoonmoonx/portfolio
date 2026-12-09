@@ -8,7 +8,7 @@ description: Schrijf, herstructureer en onderhoud beknopte Nederlandse gebruiker
 Portfolioadaptatie van Kevins stageskill, gemaakt op 2026-10-14. De oorspronkelijke
 werkwijze en schrijfvoorkeuren blijven herkenbaar; interne afhankelijkheden zijn
 vervangen door afspraken voor de actuele opdracht. Zie de
-[portfolio-uitleg](../handleidingen-werkwijze.md) voor herkomst en afbakening.
+[portfolio-uitleg](../handleidingen-werkwijze-ai-draft.md) voor herkomst en afbakening.
 Deze skill voert alleen werkzaamheden uit wanneer de gebruiker daarom vraagt.
 
 ## Start

@@ -1,7 +1,7 @@
 ---
 status: draft
 owner: Kevin
-last-reviewed: 2026-11-11
+last-reviewed: 2026-12-02
 source-confidence: unverified
 ---
 
@@ -9,21 +9,21 @@ source-confidence: unverified
 
 > Concepttekst op basis van mijn terugblik en de teruggehaalde projectgesprekken. Nog door mij na te lezen en in mijn eigen woorden af te ronden.
 
-Tijdens mijn stage bij de Technology Space van Zuyd Hogeschool wilde ik de administratie van VR-headsets bruikbaarder maken voor de uitleen. De bestaande Excel-lijsten legden vast welke software op welke headset stond. Mijn oplossing moest ook helpen bij de vervolgvraag: welke geschikte headset kunnen we voor dit tijdvak uitlenen, en welke heeft de voorkeur?
+Tijdens mijn stage bij de Technology Space van Zuyd Hogeschool werd mij gevraagd de administratie van VR-headsets bruikbaarder te maken. De bestaande Excel-lijsten legden vast welke software op welke headset stond, maar hielpen niet om te bepalen welke headset op een bepaald moment beschikbaar was. Daarom moesten ook reserveringen op een overzichtelijke manier vastgelegd worden.
 
-**Probeer de [Excel-demo met fictieve gegevens](vr-uitleenplanner-demo-v2.xlsx).** De [gebruiksuitleg](README.md#scenarios-proberen) bevat concrete scenario's en verwachte uitkomsten. Open de demo in Microsoft 365 Excel met ondersteuning voor dynamische matrixformules.
+**Probeer de [Excel-demo met fictieve gegevens](vr-uitleenplanner-demo-v2.xlsx).** De [gebruiksuitleg](README-ai-draft.md#scenarios-proberen) bevat concrete scenario's en verwachte uitkomsten.
 
 ## Ontwerpen voor de mensen die ermee verder moesten
 
 Het eindproduct was een Excel-bestand voor gebruik via Teams. Collega's moesten toestellen, installaties en reserveringen kunnen bijhouden nadat mijn stage voorbij was. Hosting en doorlopend technisch beheer maakten een aparte webapp minder geschikt. Python diende om het bestand te maken; het was geen programma dat collega's voor iedere reservering moesten uitvoeren.
 
-Ik wilde ook nieuwe headsets kunnen toevoegen zonder de planner opnieuw te laten bouwen. Een zichtbare uitleenvolgorde hield de voorkeuren begrijpelijk en aanpasbaar. Het advies combineerde die volgorde met geïnstalleerde software, toestelstatus en overlappende reserveringen.
+Ik wilde ook dat andere collega's nieuwe headsets konden toevoegen zonder de planner opnieuw te laten bouwen. Een zichtbare uitleenvolgorde maakte duidelijk welke headsets bij voorkeur werden uitgeleend en liet collega's die volgorde aanpassen. Het advies combineerde die volgorde met geïnstalleerde software, toestelstatus en overlappende reserveringen.
 
 ## Mijn bijdrage en die van AI
 
-Ik was de enige stagiair die aan deze planner werkte. Claude en Codex schreven vrijwel alle code; ik liet AI ook de Python-generator uitvoeren. Mijn bijdrage zat vooral in het verduidelijken van eisen, bespreken van oplossingen, begrenzen van de omvang en controleren van het gedrag in Excel. Elze, mijn stagebegeleider, gaf feedback vanuit de uitleenpraktijk.
+Ik was de enige persoon die aan deze planner werkte. Claude en Codex schreven vrijwel alle code; ik liet AI ook de Python-generator uitvoeren. Mijn bijdrage zat vooral in het verduidelijken van eisen, bespreken van oplossingen, begrenzen van de omvang en controleren van het gedrag in Excel.
 
-Ik probeerde tussenversies uit en zocht situaties waarin ze niet deden wat ik verwachtte. Twee voorbeelden laten zien wat dat opleverde.
+Tijdens het bouwen probeerde ik tussenversies uit en zocht ik situaties waarin ze niet deden wat ik verwachtte. Na het opleveren kreeg ik ook feedback van Elze, mijn stagebegeleider, toen zij de planner ging gebruiken.
 
 ### Een headset toevoegen bracht een ontwerpfout aan het licht
 
@@ -41,4 +41,4 @@ Die uitbreiding maakte onderscheid tussen een ontbrekende installatie, een blokk
 
 Voor mij zat de belangrijkste controle in het uitvoeren van echte beheerhandelingen: blijft het advies kloppen als de inventaris of een reservering verandert? Een bestand dat zonder foutmelding opent, beantwoordt die vraag nog niet.
 
-De demo is een latere portfolioadaptatie met fictieve gegevens. De [technische toelichting](README.md#herkomst-en-aanpassingen) beschrijft de wijzigingen en beperkingen. Zo waarschuwt de planner voor dubbele boekingen, maar verhindert hij ze niet. De oorspronkelijke operationele administratie is niet opgenomen.
+De demo is een latere portfolioadaptatie met fictieve gegevens. De [technische toelichting](README-ai-draft.md#herkomst-en-aanpassingen) beschrijft de wijzigingen en beperkingen. Zo waarschuwt de planner voor dubbele boekingen, maar verhindert hij ze niet. De oorspronkelijke operationele administratie is niet opgenomen.

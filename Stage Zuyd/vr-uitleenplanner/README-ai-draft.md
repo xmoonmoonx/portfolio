@@ -7,7 +7,7 @@ source-confidence: verified-locally
 
 # VR-uitleenplanner, portfolio-demo v2
 
-Lees eerst de [projecttoelichting](projecttoelichting.md) voor het probleem, mijn bijdrage en twee voorbeelden van testen en verbeteren.
+Lees eerst de [projecttoelichting](projecttoelichting-ai-draft.md) voor het probleem, mijn bijdrage en twee voorbeelden van testen en verbeteren.
 
 Deze portfolioadaptatie bevat uitsluitend fictieve toestellen, installaties, personen en reserveringen. De hardwaremodelnamen zijn echt. De planner combineert software, toestelstatus, uitleenvolgorde en reserveringen om een passende headset te vinden.
 

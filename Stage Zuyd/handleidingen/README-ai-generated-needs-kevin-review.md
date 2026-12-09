@@ -38,7 +38,7 @@ zij studenten of andere stagiairs ermee werken. Ik had niet volledig zicht op di
 vervolgstappen en hield geen formele goedkeuringsprocedure bij. Een open vakje in mijn
 notities is daarom geen bewijs dat een controle nooit is uitgevoerd.
 
-De [toelichting op de schrijfinstructies](../werkwijze/handleidingen-werkwijze.md)
+De [toelichting op de schrijfinstructies](../werkwijze/handleidingen-werkwijze-ai-draft.md)
 beschrijft hoe ik schrijfvoorkeuren probeerde te hergebruiken. De oorspronkelijke
 handleidingen en notities blijven hier herkenbaar als stagewerk; de begeleidende
 portfolioteksten zijn latere concepten die ik nog persoonlijk moet nalopen.
