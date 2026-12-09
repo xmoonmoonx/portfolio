@@ -2,7 +2,7 @@
 
 Tijdens mijn stage bij de Technology Space van Zuyd Hogeschool werd mij gevraagd de administratie van VR-headsets bruikbaarder te maken. De bestaande Excel-lijsten legden vast welke software op welke headset stond, maar hielpen niet om te bepalen welke headset op een bepaald moment beschikbaar was. Daarom moesten ook reserveringen op een overzichtelijke manier vastgelegd worden.
 
-**Probeer de [Excel-demo met fictieve gegevens](vr-uitleenplanner-demo-v2.xlsx).** De [gebruiksuitleg](README-ai-draft.md#scenarios-proberen) bevat concrete scenario's en verwachte uitkomsten.
+**Probeer de [Excel-demo met fictieve gegevens](vr-uitleenplanner-demo-v2.xlsx).** De [gebruiksuitleg](README.md#scenarios-proberen) bevat concrete scenario's en verwachte uitkomsten.
 
 ## Ontwerpen voor de mensen die ermee verder moesten
 
@@ -24,4 +24,4 @@ Na oplevering vroeg Elze waarom een bepaalde headset niet in het uitleenadvies v
 
 De versie die ik aan Elze had opgeleverd liet alleen het uitleenadvies zien. Later heb ik daar een tweede lijst naast laten zetten. Beide lijsten zijn in de demo te zien. Links zie je welke headsets je kunt uitlenen. Rechts zie je welke andere headsets de gekozen software ook hebben en waarom ze afvallen, bijvoorbeeld door hun status of een reservering.
 
-Voor deze portfolio-demo heb ik fictieve gegevens gebruikt. De [technische toelichting](README-ai-draft.md#herkomst-en-aanpassingen) beschrijft de aanpassingen en beperkingen.
+Voor deze portfolio-demo heb ik fictieve gegevens gebruikt. De [gebruiksuitleg](README.md#onderhoud-en-grenzen) beschrijft hoe je headsets toevoegt en hoe de planner omgaat met dubbele boekingen.
