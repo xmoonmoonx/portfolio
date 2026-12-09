@@ -14,7 +14,7 @@ Als ik van Bulbasaur naar Charmander wissel, wil ik dat alles wat ik in het deta
 
 Daarom worden de naam, afbeelding en beschrijving samen bijgewerkt. De oude evolutieketen wordt bij het wisselen meteen gewist, zodat die plek leeg blijft terwijl de nieuwe keten laadt. De [selectielogica](23-eindopdracht-javascript/js/orchestrators/selectionOrchestrator.js) breekt eerdere verzoeken af en controleert het selectienummer. Komt er toch nog een antwoord voor Bulbasaur binnen, dan kan het de gegevens van Charmander niet overschrijven. Als alleen het ophalen van de nieuwe evolutieketen mislukt, wist de algemene foutafhandeling ook de al geladen details van Charmander.
 
-Bij de bonusopdracht kwam een vergelijkbare vraag op: wat laat je zien als een beschrijving ontbreekt in de gekozen taal? Ik koos ervoor om dan de Engelse beschrijving te tonen als die beschikbaar is. De [taalselectie](23-eindopdracht-javascript/js/i18n/speciesText.js) regelt die volgorde. De namen in de evolutieketen blijven Engels.
+Bij de bonusopdracht kwam een vergelijkbare vraag op: wat laat je zien als een beschrijving ontbreekt in de gekozen taal? Ik koos ervoor om dan de Engelse beschrijving te tonen als die beschikbaar is. De [taalselectie](23-eindopdracht-javascript/js/i18n/speciesText.js) regelt die volgorde. De namen in de evolutieketen blijven Engels. Om ook die te vertalen, zou de app voor elke Pokémon in de keten waarvan de soortgegevens nog niet zijn opgehaald, een extra API-aanroep moeten doen.
 
 ## Wat ik meenam naar het PHP-project
 
