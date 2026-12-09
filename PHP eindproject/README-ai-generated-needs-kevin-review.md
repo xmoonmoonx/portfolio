@@ -50,7 +50,7 @@ zelf kunnen lezen en uitleggen.
 
 ## Context buiten de chat bewaren
 
-Bij mijn [JavaScript-project](../JavaScript%20eindproject/README-ai-generated-needs-kevin-review.md)
+Bij mijn [JavaScript-project](../JavaScript%20eindproject/README.md)
 merkte ik dat lange gesprekken eerdere keuzes niet betrouwbaar vasthielden. Voor
 PHP legde ik daarom zowel besluiten als afgewezen alternatieven vast. Zo kon ik
 iets beslissen, het uit mijn hoofd laten en het later terugvinden.

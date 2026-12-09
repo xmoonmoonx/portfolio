@@ -8,7 +8,7 @@ Ik volg een certificaattraject Web Development bij REA College, met interesse in
 | --- | --- |
 | [Stage: VR-uitleenplanner](Stage%20Zuyd/vr-uitleenplanner/projecttoelichting.md) | Een Excel-uitleenplanner voor reserveringen en beschikbaarheid, die mijn stagebegeleidster eerder grotendeels uit haar hoofd bijhield. De demo laat met fictieve gegevens zien welke headsets beschikbaar zijn en waarom andere afvallen. |
 | [Stage: handleidingen en werkwijze](Stage%20Zuyd/README.md) | Een selectie van handleidingen, concepten en herbruikbare schrijfinstructies. De leeswijzer beschrijft hun verschillende reviewstatussen. |
-| [JavaScript: Pokédex](JavaScript%20eindproject/README-ai-generated-needs-kevin-review.md) | Een compact schoolproject met API-calls, aandacht voor snel wisselen en ontbrekende vertalingen. Concepttoelichting met mijn bijdrage en de aanleiding om later meer te documenteren in de samenwerking met AI. |
+| [JavaScript: Pokédex](JavaScript%20eindproject/README.md) | Een compact schoolproject met API-calls, aandacht voor snel wisselen en ontbrekende vertalingen. Ik beschrijf mijn bijdrage en waarom ik bij het volgende project keuzes in de repository ging vastleggen. |
 | [PHP: blog](PHP%20eindproject/README-ai-generated-needs-kevin-review.md) | Een grotere schoolopdracht met vastgelegde besluiten, AI-samenwerking en scopekeuzes. Concepttoelichting met een terugblik op het nut en de hoeveelheid documentatie. |
 
 
