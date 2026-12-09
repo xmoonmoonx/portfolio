@@ -1,13 +1,4 @@
----
-status: draft
-owner: Kevin
-last-reviewed: 2026-12-09
-source-confidence: unverified
----
-
 # Handleidingen voor zorgtechnologie
-
-> AI-concept voor mijn portfolio, nog door mij persoonlijk na te lezen.
 
 Tijdens mijn stage bij de Technology Space van Zuyd Hogeschool schreef ik onder andere handleidingen voor studenten en docenten van zorgopleidingen die apparatuur kwamen lenen. Veel van die apparaten waren ook voor mij nieuw. Ik begon vaak bij de documentatie van de fabrikant en probeerde zelf uit welke stappen iemand met onze apparatuur moest volgen. Ik leverde mijn handleidingen aan Elze, mijn stagebegeleider, en verwerkte de feedback die ik terugkreeg. Soms liet zij studenten of andere stagiairs een handleiding proberen.
 
