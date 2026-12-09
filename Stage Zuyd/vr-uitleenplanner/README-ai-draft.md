@@ -1,13 +1,6 @@
----
-status: working
-owner: Kevin
-last-reviewed: 2026-11-11
-source-confidence: verified-locally
----
-
 # VR-uitleenplanner, portfolio-demo v2
 
-Lees eerst de [projecttoelichting](projecttoelichting-ai-draft.md) voor het probleem, mijn bijdrage en twee voorbeelden van testen en verbeteren.
+Lees eerst de [projecttoelichting](projecttoelichting.md) voor de keuze voor Excel, mijn bijdrage en de uitleg achter het uitleenadvies.
 
 Deze portfolioadaptatie bevat uitsluitend fictieve toestellen, installaties, personen en reserveringen. De hardwaremodelnamen zijn echt. De planner combineert software, toestelstatus, uitleenvolgorde en reserveringen om een passende headset te vinden.
 
