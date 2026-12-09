@@ -14,12 +14,7 @@ reacties, moderatie, zoeken en sorteren. Het project gebruikt PHP, MariaDB en Tw
 Voor mij was het ook een oefening in het structureren van een groter project en het
 samenwerken met AI zonder alle eerdere keuzes in een chat te hoeven onthouden.
 
-[Bekijk de code en oorspronkelijke installatie-instructies](25-eindopdracht-php/README.md).
-De oorspronkelijke installatie-instructies missen twee stappen: het vaste URL-pad
-aanpassen aan de eigen locatie en de TinyMCE-editorbestanden beschikbaar maken in de
-publieke map. Lees vóór het opzetten het
-[gedateerde supplement](supplement-2026-11-25-ai-generated-needs-kevin-review.md)
-voor deze setupbeperkingen en de overige bevindingen.
+Wie de blog wil draaien, vindt onderaan de [aanvullende installatiestappen](#de-blog-lokaal-uitproberen).
 
 ## Opdracht en eigen keuzes
 
@@ -109,8 +104,13 @@ staan in het ontwerp, maar zijn volgens de implementatienotities nog geen werken
 functie. Reactie-threads waren een bonus in de opdracht, net als likes en dislikes.
 Een databasekolom of diagram is dus niet hetzelfde als een afgeronde feature.
 
-Deze toelichting is opgesteld op basis van de bestanden en mijn terugblik. Op
-25 november 2026 heeft de AI-assistent daarnaast een beperkte browser- en setupcontrole
-uitgevoerd. Het [gedateerde supplement](supplement-2026-11-25-ai-generated-needs-kevin-review.md)
-beschrijft de resultaten, ontbrekende installatie-instructies en onderhoudspunten.
-De oorspronkelijke projectdocumentatie en code zijn daarbij niet aangepast.
+## De blog lokaal uitproberen
+
+Volg de [oorspronkelijke installatie-instructies](25-eindopdracht-php/README.md) met twee aanvullingen:
+
+1. Pas op beide plekken in `public/index.php` het vaste XAMPP-pad aan je lokale URL aan. Als `public/` de hoofdmap van je lokale site is, gebruik je op beide plekken een lege tekenreeks.
+2. Kopieer na de Composer-installatie de TinyMCE-editorbestanden naar `public/js/tinymce/`, zodat de browser daar `tinymce.min.js` kan laden.
+
+Op 25 november 2026 probeerde de AI-assistent de blog uit in een tijdelijke kopie met een aparte database. Na het instellen van het pad en de editor werkten onder meer inloggen, een bericht publiceren en bewerken, een gastreactie plaatsen en die als auteur modereren.
+
+Voor publicatie is verder beveiligingswerk nodig. Zo accepteert de verwijderroute een GET-verzoek en ontbreekt bescherming tegen onbedoelde verwijderverzoeken (CSRF).
