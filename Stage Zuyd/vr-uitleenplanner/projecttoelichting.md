@@ -22,6 +22,6 @@ Op eigen initiatief heb ik een toestelstatus laten opnemen in de planner. Ik ver
 
 Na oplevering vroeg Elze waarom een bepaalde headset niet in het uitleenadvies verscheen. Ze wist dat de gevraagde software erop stond en dacht dat er iets misging in Excel. De headset stond in de planner op ‘niet-uitleenbaar’. Dat verklaarde de uitkomst, maar op het eerste tabblad kon Elze die reden niet zien.
 
-De versie die ik aan Elze had opgeleverd liet alleen het uitleenadvies zien. Later heb ik daar een tweede lijst naast laten zetten. Beide lijsten zijn in de demo te zien. Links zie je welke headsets je kunt uitlenen. Rechts zie je welke andere headsets de gekozen software ook hebben en waarom ze afvallen, bijvoorbeeld door hun status of een reservering.
+De versie die ik aan Elze had opgeleverd liet alleen het uitleenadvies zien. Na die feedback heb ik daar een tweede lijst naast laten zetten en aan Elze gegeven. Beide lijsten zijn in de demo te zien. Links zie je welke headsets je kunt uitlenen. Rechts zie je welke andere headsets de gekozen software ook hebben en waarom ze afvallen, bijvoorbeeld door hun status of een reservering.
 
 Voor deze portfolio-demo heb ik fictieve gegevens gebruikt. De [gebruiksuitleg](README.md#onderhoud-en-grenzen) beschrijft hoe je headsets toevoegt en hoe de planner omgaat met dubbele boekingen.
